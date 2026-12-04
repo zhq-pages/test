@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>时段打卡管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Fira Sans', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            primary: '#0891B2',
+            secondary: '#22D3EE',
+            cta: '#22C55E',
+            background: '#ECFEFF',
+            text: '#164E63',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Fira Sans', sans-serif;
+      background-color: #ECFEFF;
+      color: #164E63;
+    }
+    .font-mono {
+      font-family: 'Fira Code', monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background">
+  <div class="flex h-screen">
+    <!-- 左侧导航栏 -->
+    <aside class="w-60 bg-white shadow-lg flex flex-col">
+      <!-- 系统标题 -->
+      <div class="p-6 border-b border-gray-200">
+        <h1 class="text-xl font-bold text-primary">时段打卡管理</h1>
+        <p class="text-sm text-text/60 mt-1">7天循环排班系统</p>
+      </div>
+
+      <!-- 周导航 -->
+      <nav id="weekNavigation" class="flex-1 p-4 space-y-2">
+        <!-- 周一到周日按钮将在这里渲染 -->
+      </nav>
+
+      <!-- 底部操作区 -->
+      <div class="p-4 border-t border-gray-200">
+        <button
+          id="scheduleManageBtn"
+          class="w-full bg-primary text-white px-4 py-3 rounded-lg hover:bg-primary/90 transition-colors cursor-pointer font-medium flex items-center justify-center gap-2"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          排班管理
+        </button>
+      </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <main class="flex-1 overflow-y-auto p-8">
+      <!-- 日期标题 -->
+      <div id="dateHeader" class="mb-6">
+        <!-- 动态渲染 -->
+      </div>
+
+      <!-- 时段列表 -->
+      <div id="periodsList" class="space-y-6">
+        <!-- 时段卡片将在这里渲染 -->
+      </div>
+
+      <!-- 空状态 -->
+      <div id="emptyState" class="hidden text-center py-20">
+        <svg class="w-24 h-24 mx-auto mb-4 text-text/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <p class="text-text/40 text-lg">今天还没有配置时段</p>
+        <p class="text-text/30 text-sm mt-2">点击"排班管理"按钮开始配置</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- 排班管理弹窗 -->
+  <div id="scheduleModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl shadow-2xl w-[900px] max-h-[85vh] flex flex-col">
+      <!-- 弹窗头部 -->
+      <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-text">排班管理</h2>
+        <button onclick="closeScheduleModal()" class="text-text/50 hover:text-text transition-colors cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 周选择器 -->
+      <div id="weekTabs" class="flex gap-2 p-4 border-b border-gray-200 bg-background/30">
+        <!-- 动态渲染 -->
+      </div>
+
+      <!-- 时段列表区域 -->
+      <div id="schedulePeriodsList" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- 动态渲染 -->
+      </div>
+
+      <!-- 添加时段按钮 -->
+      <div class="p-4 border-t border-gray-200">
+        <button
+          onclick="showAddPeriodForm()"
+          class="w-full py-3 border-2 border-dashed border-primary/30 text-primary rounded-xl hover:bg-primary/5 transition-colors cursor-pointer font-medium flex items-center justify-center gap-2"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+          </svg>
+          添加时段
+        </button>
+      </div>
+
+      <!-- 底部操作区 -->
+      <div class="p-6 border-t border-gray-200 flex gap-3 justify-end">
+        <button
+          onclick="closeScheduleModal()"
+          class="px-6 py-2.5 text-text/70 hover:text-text hover:bg-gray-100 rounded-lg transition-colors cursor-pointer font-medium"
+        >
+          取消
+        </button>
+        <button
+          onclick="saveScheduleConfig()"
+          class="px-6 py-2.5 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors cursor-pointer font-medium"
+        >
+          保存配置
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加/编辑时段表单弹窗 -->
+  <div id="periodFormModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[60]">
+    <div class="bg-white rounded-2xl shadow-2xl w-[700px] max-h-[90vh] flex flex-col">
+      <!-- 表单头部 -->
+      <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+        <h3 id="periodFormTitle" class="text-xl font-bold text-text">添加时段</h3>
+        <button onclick="closePeriodForm()" class="text-text/50 hover:text-text transition-colors cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 表单内容 -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- 时段名称 -->
+        <div>
+          <label class="block text-sm font-medium text-text mb-2">时段名称</label>
+          <input
+            id="periodName"
+            type="text"
+            placeholder="例如：上午工作时段"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+          />
+        </div>
+
+        <!-- 时间范围 -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-text mb-2">开始时间</label>
+            <input
+              id="periodStartTime"
+              type="time"
+              class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-text mb-2">结束时间</label>
+            <input
+              id="periodEndTime"
+              type="time"
+              class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+            />
+          </div>
+        </div>
+
+        <!-- 人员选择 -->
+        <div>
+          <label class="block text-sm font-medium text-text mb-2">选择人员</label>
+
+          <!-- 搜索和筛选 -->
+          <div class="flex gap-3 mb-3">
+            <div class="flex-1 relative">
+              <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-text/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              <input
+                id="personnelSearch"
+                type="text"
+                placeholder="搜索人员姓名..."
+                oninput="filterPersonnelList()"
+                class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+              />
+            </div>
+            <select
+              id="departmentFilter"
+              onchange="filterByDepartment()"
+              class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all cursor-pointer"
+            >
+              <option value="">全部部门</option>
+            </select>
+          </div>
+
+          <!-- 全选和已选统计 -->
+          <div class="flex items-center justify-between mb-3 p-3 bg-background rounded-lg">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input
+                id="selectAllCheckbox"
+                type="checkbox"
+                onchange="toggleSelectAllPersonnel()"
+                class="w-4 h-4 text-primary rounded focus:ring-primary cursor-pointer"
+              />
+              <span class="text-sm font-medium text-text">全选</span>
+            </label>
+            <span id="selectedCount" class="text-sm text-text/60">已选择 0 人</span>
+          </div>
+
+          <!-- 人员列表 -->
+          <div id="personnelCheckboxes" class="max-h-64 overflow-y-auto space-y-2 p-3 border border-gray-200 rounded-lg">
+            <!-- 动态渲染 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 表单底部 -->
+      <div class="p-6 border-t border-gray-200 flex gap-3 justify-between">
+        <button
+          id="deletePeriodBtn"
+          onclick="deletePeriod()"
+          class="px-6 py-2.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer font-medium hidden"
+        >
+          删除时段
+        </button>
+        <div class="flex gap-3 ml-auto">
+          <button
+            onclick="closePeriodForm()"
+            class="px-6 py-2.5 text-text/70 hover:text-text hover:bg-gray-100 rounded-lg transition-colors cursor-pointer font-medium"
+          >
+            取消
+          </button>
+          <button
+            onclick="savePeriod()"
+            class="px-6 py-2.5 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors cursor-pointer font-medium"
+          >
+            保存
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    // ============================================
+    // 数据层实现 - 本地存储管理
+    // ============================================
+
+    // 数据存储键
+    const STORAGE_KEY = 'attendance_system_data'
+
+    // 模拟人员数据
+    const personnel = [
+      { id: 1, name: '张三', department: '技术部' },
+      { id: 2, name: '李四', department: '技术部' },
+      { id: 3, name: '王五', department: '产品部' },
+      { id: 4, name: '赵六', department: '产品部' },
+      { id: 5, name: '孙七', department: '设计部' },
+      { id: 6, name: '周八', department: '设计部' },
+      { id: 7, name: '吴九', department: '运营部' },
+      { id: 8, name: '郑十', department: '运营部' },
+      { id: 9, name: '陈十一', department: '人事部' },
+      { id: 10, name: '林十二', department: '财务部' },
+    ]
+
+    // 时段 ID 计数器
+    let periodIdCounter = 1
+
+    // 获取初始数据结构
+    function getInitialData() {
+      return {
+        scheduleConfig: {
+          "1": [], // 周一
+          "2": [], // 周二
+          "3": [], // 周三
+          "4": [], // 周四
+          "5": [], // 周五
+          "6": [], // 周六
+          "7": [], // 周日
+        },
+        attendanceRecords: {},
+        meta: {
+          lastUpdated: new Date().toISOString(),
+          version: '1.0'
+        }
+      }
+    }
+
+    // 从本地存储加载数据
+    function loadData() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY)
+        if (stored) {
+          const data = JSON.parse(stored)
+          // 更新 ID 计数器
+          const allPeriods = Object.values(data.scheduleConfig).flat()
+          if (allPeriods.length > 0) {
+            const maxId = Math.max(...allPeriods.map(p => parseInt(p.id.split('_')[1])))
+            periodIdCounter = maxId + 1
+          }
+          return data
+        }
+      } catch (error) {
+        console.error('加载数据失败:', error)
+      }
+      return getInitialData()
+    }
+
+    // 保存数据到本地存储
+    function saveData(data) {
+      try {
+        data.meta.lastUpdated = new Date().toISOString()
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+        return true
+      } catch (error) {
+        console.error('保存数据失败:', error)
+        return false
+      }
+    }
+
+    // 格式化日期为 YYYY-MM-DD
+    function formatDate(date) {
+      const year = date.getFullYear()
+      const month = String(date.getMonth() + 1).padStart(2, '0')
+      const day = String(date.getDate()).padStart(2, '0')
+      return `${year}-${month}-${day}`
+    }
+
+    // 格式化时间
+    function formatTime(time) {
+      return time || '--:--'
+    }
+
+    // 获取星期几（1-7，1=周一）
+    function getDayOfWeek(date) {
+      const day = date.getDay()
+      return day === 0 ? 7 : day
+    }
+
+    // 获取星期名称
+    function getDayName(dayOfWeek) {
+      const names = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日']
+      return names[dayOfWeek]
+    }
+
+    // 全局数据变量
+    let appData = loadData()
+    let currentSelectedDay = getDayOfWeek(new Date())
+
+    // ============================================
+    // UI 层实现
+    // ============================================
+
+    // 渲染周导航
+    function renderWeekNavigation() {
+      const nav = document.getElementById('weekNavigation')
+      const today = new Date()
+      const todayDayOfWeek = getDayOfWeek(today)
+
+      // 计算本周的日期
+      const weekDates = []
+      const startOfWeek = new Date(today)
+      startOfWeek.setDate(today.getDate() - todayDayOfWeek + 1)
+
+      for (let i = 1; i <= 7; i++) {
+        const date = new Date(startOfWeek)
+        date.setDate(startOfWeek.getDate() + i - 1)
+        weekDates.push({
+          dayOfWeek: i,
+          date: date,
+          dayName: getDayName(i),
+          dateNum: date.getDate()
+        })
+      }
+
+      nav.innerHTML = weekDates.map(item => {
+        const periods = appData.scheduleConfig[item.dayOfWeek]
+        const hasPeriods = periods && periods.length > 0
+        const isToday = item.dayOfWeek === todayDayOfWeek
+        const isSelected = item.dayOfWeek === currentSelectedDay
+
+        return `
+          <button
+            onclick="selectDay(${item.dayOfWeek})"
+            class="w-full px-4 py-3 rounded-lg transition-all ${
+              isSelected
+                ? 'bg-primary text-white shadow-md'
+                : 'hover:bg-primary/10 text-text'
+            } cursor-pointer text-left relative"
+          >
+            <div class="flex justify-between items-center">
+              <div>
+                <div class="font-medium">${item.dayName}</div>
+                <div class="text-sm ${isSelected ? 'text-white/80' : 'text-text/60'}">${item.dateNum}日</div>
+              </div>
+              ${hasPeriods ? `
+                <span class="text-xs ${isSelected ? 'text-white/80' : 'text-text/60'}">
+                  ${periods.length}个时段
+                </span>
+              ` : ''}
+            </div>
+            ${isToday && !isSelected ? `
+              <div class="absolute top-2 right-2 w-2 h-2 bg-cta rounded-full"></div>
+            ` : ''}
+          </button>
+        `
+      }).join('')
+    }
+
+    // 选择日期
+    function selectDay(dayOfWeek) {
+      currentSelectedDay = dayOfWeek
+      renderWeekNavigation()
+      renderDateHeader()
+      renderPeriodsList()
+    }
+
+    // 渲染日期标题
+    function renderDateHeader() {
+      const header = document.getElementById('dateHeader')
+      const today = new Date()
+      const todayDayOfWeek = getDayOfWeek(today)
+
+      // 计算选中日期
+      const startOfWeek = new Date(today)
+      startOfWeek.setDate(today.getDate() - todayDayOfWeek + currentSelectedDay)
+
+      const isToday = currentSelectedDay === todayDayOfWeek
+      const dayName = getDayName(currentSelectedDay)
+      const formattedDate = `${startOfWeek.getFullYear()}年${startOfWeek.getMonth() + 1}月${startOfWeek.getDate()}日`
+
+      header.innerHTML = `
+        <h2 class="text-3xl font-bold text-text">
+          ${formattedDate} ${dayName}
+          ${isToday ? '<span class="ml-2 text-lg text-cta font-medium">今天</span>' : ''}
+        </h2>
+      `
+    }
+
+    // 计算时段打卡统计
+    function calculatePeriodStats(period, dateKey) {
+      const records = appData.attendanceRecords[dateKey] || {}
+      const periodRecords = records[period.id] || {}
+
+      const personnelDetails = period.personnel.map(personId => {
+        const person = personnel.find(p => p.id === personId)
+        const checkIns = periodRecords[personId] || []
+        const checkInCount = checkIns.length
+        const hasCheckedIn = checkInCount > 0
+
+        return {
+          id: personId,
+          name: person ? person.name : '未知',
+          department: person ? person.department : '未知',
+          checkInCount,
+          hasCheckedIn
+        }
+      })
+
+      const total = personnelDetails.length
+      const checkedIn = personnelDetails.filter(p => p.hasCheckedIn).length
+      const notCheckedIn = total - checkedIn
+
+      return {
+        total,
+        checkedIn,
+        notCheckedIn,
+        personnelDetails
+      }
+    }
+
+    // 根据打卡次数获取颜色深度类
+    function getCheckInColorClass(count, maxCount) {
+      if (count === 0) return 'bg-gray-100 text-gray-500'
+      if (maxCount === 0) return 'bg-gray-100 text-gray-500'
+
+      const ratio = count / maxCount
+      if (ratio >= 0.8) return 'bg-green-500 text-white'
+      if (ratio >= 0.6) return 'bg-green-400 text-white'
+      if (ratio >= 0.4) return 'bg-green-300 text-green-800'
+      if (ratio >= 0.2) return 'bg-green-200 text-green-700'
+      return 'bg-green-100 text-green-600'
+    }
+
+    // 渲染单个时段卡片
+    function renderPeriodCard(period, dateKey) {
+      const stats = calculatePeriodStats(period, dateKey)
+      const maxCheckIns = Math.max(...stats.personnelDetails.map(p => p.checkInCount), 1)
+      const absentPersonnel = stats.personnelDetails.filter(p => !p.hasCheckedIn)
+
+      // 生成人员列表（两列布局）
+      const personnelListHtml = stats.personnelDetails.map(p => `
+        <div class="flex items-center justify-between p-2 rounded-lg ${p.hasCheckedIn ? 'bg-green-50' : 'bg-red-50'}">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full ${p.hasCheckedIn ? 'bg-green-500' : 'bg-red-500'}"></span>
+            <span class="text-sm font-medium text-text">${p.name}</span>
+            <span class="text-xs text-text/50">${p.department}</span>
+          </div>
+          <span class="px-2 py-1 rounded text-xs font-mono font-semibold ${getCheckInColorClass(p.checkInCount, maxCheckIns)}">
+            ${p.checkInCount}次
+          </span>
+        </div>
+      `).join('')
+
+      // 生成未打卡人员列表
+      const absentListHtml = absentPersonnel.length > 0 ? `
+        <div id="absentList-${period.id}" class="hidden mt-4 p-4 bg-red-50 rounded-xl">
+          <h4 class="text-sm font-semibold text-red-700 mb-3">未打卡人员 (${absentPersonnel.length}人)</h4>
+          <div class="space-y-2">
+            ${absentPersonnel.map(p => `
+              <div class="flex items-center justify-between p-2 bg-white rounded-lg">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                  <span class="text-sm text-text">${p.name}</span>
+                  <span class="text-xs text-text/50">${p.department}</span>
+                </div>
+                <button
+                  onclick="simulateCheckIn('${period.id}', ${p.id}, '${dateKey}')"
+                  class="text-xs text-primary hover:text-primary/80 font-medium cursor-pointer"
+                >
+                  模拟打卡
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''
+
+      return `
+        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-200">
+          <!-- 卡片头部 -->
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="text-xl font-bold text-text mb-1">${period.name}</h3>
+              <p class="font-mono text-sm text-text/70">${formatTime(period.startTime)} - ${formatTime(period.endTime)}</p>
+            </div>
+            <div class="flex gap-2">
+              <button
+                onclick="simulateCheckInAll('${period.id}', '${dateKey}')"
+                class="px-3 py-1.5 bg-cta text-white text-sm rounded-lg hover:bg-cta/90 transition-colors cursor-pointer"
+              >
+                模拟全员打卡
+              </button>
+            </div>
+          </div>
+
+          <!-- 统计栏 -->
+          <div class="flex gap-4 mb-4 p-3 bg-background rounded-xl">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-text/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <span class="text-sm text-text/60">总人数</span>
+              <span class="text-lg font-bold text-text">${stats.total}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-sm text-text/60">已打卡</span>
+              <span class="text-lg font-bold text-green-600">${stats.checkedIn}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-sm text-text/60">未打卡</span>
+              <span class="text-lg font-bold text-red-500">${stats.notCheckedIn}</span>
+            </div>
+            ${absentPersonnel.length > 0 ? `
+              <button
+                onclick="toggleAbsentList('${period.id}')"
+                class="ml-auto px-3 py-1.5 text-sm text-red-600 hover:bg-red-100 rounded-lg transition-colors cursor-pointer"
+              >
+                查看缺勤
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- 人员列表（两列布局） -->
+          <div class="grid grid-cols-2 gap-2">
+            ${personnelListHtml}
+          </div>
+
+          <!-- 未打卡人员列表（默认隐藏） -->
+          ${absentListHtml}
+        </div>
+      `
+    }
+
+    // 展开/收起未打卡列表
+    function toggleAbsentList(periodId) {
+      const list = document.getElementById(`absentList-${periodId}`)
+      if (list) {
+        list.classList.toggle('hidden')
+      }
+    }
+
+    // 模拟单人打卡
+    function simulateCheckIn(periodId, personId, dateKey) {
+      if (!appData.attendanceRecords[dateKey]) {
+        appData.attendanceRecords[dateKey] = {}
+      }
+      if (!appData.attendanceRecords[dateKey][periodId]) {
+        appData.attendanceRecords[dateKey][periodId] = {}
+      }
+      if (!appData.attendanceRecords[dateKey][periodId][personId]) {
+        appData.attendanceRecords[dateKey][periodId][personId] = []
+      }
+
+      // 添加打卡记录
+      appData.attendanceRecords[dateKey][periodId][personId].push(new Date().toISOString())
+      saveData(appData)
+
+      // 重新渲染
+      renderPeriodsList()
+    }
+
+    // 生成时段内的随机时间
+    function generateRandomTime(startTime, endTime) {
+      const [startHour, startMin] = startTime.split(':').map(Number)
+      const [endHour, endMin] = endTime.split(':').map(Number)
+
+      const startMinutes = startHour * 60 + startMin
+      const endMinutes = endHour * 60 + endMin
+
+      const randomMinutes = startMinutes + Math.floor(Math.random() * (endMinutes - startMinutes))
+
+      const hour = Math.floor(randomMinutes / 60)
+      const minute = randomMinutes % 60
+
+      return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
+    }
+
+    // 模拟全员打卡
+    function simulateCheckInAll(periodId, dateKey) {
+      const period = appData.scheduleConfig[currentSelectedDay].find(p => p.id === periodId)
+      if (!period) return
+
+      if (!appData.attendanceRecords[dateKey]) {
+        appData.attendanceRecords[dateKey] = {}
+      }
+
+      // 生成模拟打卡数据
+      const records = {}
+      period.personnel.forEach(personId => {
+        // 70-100% 的人会打卡
+        const willCheckIn = Math.random() > 0.3
+
+        if (willCheckIn) {
+          // 生成 1-5 次随机打卡时间
+          const checkInCount = Math.floor(Math.random() * 5) + 1
+          const checkIns = []
+
+          for (let i = 0; i < checkInCount; i++) {
+            checkIns.push(generateRandomTime(period.startTime, period.endTime))
+          }
+
+          // 按时间排序
+          checkIns.sort()
+          records[personId] = checkIns
+        } else {
+          records[personId] = []
+        }
+      })
+
+      appData.attendanceRecords[dateKey][periodId] = records
+      saveData(appData)
+      renderPeriodsList()
+    }
+
+    // 渲染时段列表
+    function renderPeriodsList() {
+      const list = document.getElementById('periodsList')
+      const emptyState = document.getElementById('emptyState')
+
+      const periods = appData.scheduleConfig[currentSelectedDay] || []
+
+      // 计算选中日期的日期键
+      const today = new Date()
+      const todayDayOfWeek = getDayOfWeek(today)
+      const startOfWeek = new Date(today)
+      startOfWeek.setDate(today.getDate() - todayDayOfWeek + currentSelectedDay)
+      const dateKey = formatDate(startOfWeek)
+
+      if (periods.length === 0) {
+        list.innerHTML = ''
+        emptyState.classList.remove('hidden')
+      } else {
+        emptyState.classList.add('hidden')
+        list.innerHTML = periods.map(period => renderPeriodCard(period, dateKey)).join('')
+      }
+    }
+
+    // 页面初始化
+    function initApp() {
+      const today = new Date()
+      currentSelectedDay = getDayOfWeek(today)
+
+      // 渲染界面
+      renderWeekNavigation()
+      renderDateHeader()
+      renderPeriodsList()
+    }
+
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', initApp)
+
+    // ============================================
+    // 排班管理弹窗实现
+    // ============================================
+
+    // 弹窗状态管理变量
+    let scheduleModalSelectedDay = null
+    let editingPeriodId = null
+    let currentFilter = {
+      search: '',
+      department: ''
+    }
+
+    // 渲染周标签
+    function renderWeekTabs() {
+      const tabsContainer = document.getElementById('weekTabs')
+      const tabs = []
+
+      for (let i = 1; i <= 7; i++) {
+        const isSelected = i === scheduleModalSelectedDay
+        const dayName = getDayName(i)
+        const periodsCount = (appData.scheduleConfig[i] || []).length
+
+        tabs.push(`
+          <button
+            onclick="selectScheduleDay(${i})"
+            class="px-4 py-2.5 rounded-lg transition-all font-medium cursor-pointer ${
+              isSelected
+                ? 'bg-primary text-white shadow-md'
+                : 'bg-white hover:bg-primary/10 text-text'
+            }"
+          >
+            ${dayName}
+            ${periodsCount > 0 ? `<span class="ml-1 text-xs ${isSelected ? 'text-white/80' : 'text-text/60'}">(${periodsCount})</span>` : ''}
+          </button>
+        `)
+      }
+
+      tabsContainer.innerHTML = tabs.join('')
+    }
+
+    // 渲染排班时段列表
+    function renderSchedulePeriodsList() {
+      const listContainer = document.getElementById('schedulePeriodsList')
+      const periods = appData.scheduleConfig[scheduleModalSelectedDay] || []
+
+      if (periods.length === 0) {
+        listContainer.innerHTML = `
+          <div class="text-center py-16 text-text/40">
+            <svg class="w-16 h-16 mx-auto mb-4 text-text/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <p class="text-lg mb-2">暂无时段配置</p>
+            <p class="text-sm">点击下方"添加时段"按钮开始配置</p>
+          </div>
+        `
+        return
+      }
+
+      listContainer.innerHTML = periods.map((period, index) => {
+        const personCount = period.personnel.length
+        const personnelNames = period.personnel
+          .slice(0, 3)
+          .map(id => personnel.find(p => p.id === id)?.name || '未知')
+          .join('、')
+        const moreCount = personCount > 3 ? personCount - 3 : 0
+
+        return `
+          <div class="bg-white border border-gray-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-lg font-bold text-text">${period.name}</span>
+                  <span class="px-2 py-0.5 bg-primary/10 text-primary text-xs rounded-full font-medium">
+                    时段 ${index + 1}
+                  </span>
+                </div>
+                <div class="flex items-center gap-4 text-sm text-text/70">
+                  <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    ${period.startTime} - ${period.endTime}
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    ${personCount} 人
+                  </span>
+                </div>
+                ${personCount > 0 ? `
+                  <div class="mt-2 text-xs text-text/50">
+                    ${personnelNames}${moreCount > 0 ? ` 等${moreCount}人` : ''}
+                  </div>
+                ` : ''}
+              </div>
+              <button
+                onclick="editPeriod('${period.id}')"
+                class="px-4 py-2 text-primary hover:bg-primary/10 rounded-lg transition-colors cursor-pointer font-medium text-sm"
+              >
+                编辑
+              </button>
+            </div>
+          </div>
+        `
+      }).join('')
+    }
+
+    // 渲染人员选择复选框列表
+    function renderPersonnelCheckboxes(selectedPersonnel = []) {
+      const container = document.getElementById('personnelCheckboxes')
+      const departmentFilter = document.getElementById('departmentFilter')
+
+      // 获取所有部门
+      const departments = [...new Set(personnel.map(p => p.department))]
+
+      // 更新部门筛选下拉框
+      const currentDeptValue = departmentFilter.value
+      departmentFilter.innerHTML = '<option value="">全部部门</option>' +
+        departments.map(dept => `<option value="${dept}">${dept}</option>`).join('')
+      departmentFilter.value = currentDeptValue
+
+      // 筛选人员
+      let filteredPersonnel = personnel
+
+      if (currentFilter.search) {
+        filteredPersonnel = filteredPersonnel.filter(p =>
+          p.name.toLowerCase().includes(currentFilter.search.toLowerCase())
+        )
+      }
+
+      if (currentFilter.department) {
+        filteredPersonnel = filteredPersonnel.filter(p => p.department === currentFilter.department)
+      }
+
+      // 渲染复选框列表
+      if (filteredPersonnel.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-text/40">
+            <p>没有找到匹配的人员</p>
+          </div>
+        `
+        return
+      }
+
+      container.innerHTML = filteredPersonnel.map(person => `
+        <label class="flex items-center gap-3 p-2 hover:bg-background rounded-lg cursor-pointer transition-colors">
+          <input
+            type="checkbox"
+            value="${person.id}"
+            ${selectedPersonnel.includes(person.id) ? 'checked' : ''}
+            onchange="updateSelectedCount()"
+            class="w-4 h-4 text-primary rounded focus:ring-primary cursor-pointer personnel-checkbox"
+          />
+          <div class="flex-1">
+            <div class="font-medium text-text">${person.name}</div>
+            <div class="text-xs text-text/50">${person.department}</div>
+          </div>
+        </label>
+      `).join('')
+
+      updateSelectedCount()
+      updateSelectAllCheckbox()
+    }
+
+    // 筛选人员列表
+    function filterPersonnelList() {
+      const searchInput = document.getElementById('personnelSearch')
+      currentFilter.search = searchInput.value
+
+      // 获取当前选中的人员
+      const checkboxes = document.querySelectorAll('.personnel-checkbox:checked')
+      const selectedPersonnel = Array.from(checkboxes).map(cb => parseInt(cb.value))
+
+      renderPersonnelCheckboxes(selectedPersonnel)
+    }
+
+    // 按部门筛选
+    function filterByDepartment() {
+      const deptFilter = document.getElementById('departmentFilter')
+      currentFilter.department = deptFilter.value
+
+      // 获取当前选中的人员
+      const checkboxes = document.querySelectorAll('.personnel-checkbox:checked')
+      const selectedPersonnel = Array.from(checkboxes).map(cb => parseInt(cb.value))
+
+      renderPersonnelCheckboxes(selectedPersonnel)
+    }
+
+    // 更新已选人数统计
+    function updateSelectedCount() {
+      const checkboxes = document.querySelectorAll('.personnel-checkbox:checked')
+      const count = checkboxes.length
+      const countSpan = document.getElementById('selectedCount')
+      countSpan.textContent = `已选择 ${count} 人`
+    }
+
+    // 全选/取消全选人员
+    function toggleSelectAllPersonnel() {
+      const selectAllCheckbox = document.getElementById('selectAllCheckbox')
+      const checkboxes = document.querySelectorAll('.personnel-checkbox')
+
+      checkboxes.forEach(checkbox => {
+        checkbox.checked = selectAllCheckbox.checked
+      })
+
+      updateSelectedCount()
+    }
+
+    // 更新全选复选框状态
+    function updateSelectAllCheckbox() {
+      const selectAllCheckbox = document.getElementById('selectAllCheckbox')
+      const checkboxes = document.querySelectorAll('.personnel-checkbox')
+      const checkedBoxes = document.querySelectorAll('.personnel-checkbox:checked')
+
+      if (checkboxes.length === 0) {
+        selectAllCheckbox.checked = false
+        selectAllCheckbox.indeterminate = false
+      } else if (checkedBoxes.length === checkboxes.length) {
+        selectAllCheckbox.checked = true
+        selectAllCheckbox.indeterminate = false
+      } else if (checkedBoxes.length > 0) {
+        selectAllCheckbox.checked = false
+        selectAllCheckbox.indeterminate = true
+      } else {
+        selectAllCheckbox.checked = false
+        selectAllCheckbox.indeterminate = false
+      }
+    }
+
+    // 打开排班管理弹窗
+    function openScheduleModal() {
+      scheduleModalSelectedDay = currentSelectedDay
+      currentFilter = { search: '', department: '' }
+
+      const modal = document.getElementById('scheduleModal')
+      modal.classList.remove('hidden')
+      modal.classList.add('flex')
+
+      renderWeekTabs()
+      renderSchedulePeriodsList()
+    }
+
+    // 关闭排班管理弹窗
+    function closeScheduleModal() {
+      const modal = document.getElementById('scheduleModal')
+      modal.classList.add('hidden')
+      modal.classList.remove('flex')
+
+      scheduleModalSelectedDay = null
+      editingPeriodId = null
+    }
+
+    // 选择排班日期
+    function selectScheduleDay(dayOfWeek) {
+      scheduleModalSelectedDay = dayOfWeek
+      renderWeekTabs()
+      renderSchedulePeriodsList()
+    }
+
+    // 显示添加时段表单
+    function showAddPeriodForm() {
+      editingPeriodId = null
+      currentFilter = { search: '', department: '' }
+
+      // 更新表单标题
+      document.getElementById('periodFormTitle').textContent = '添加时段'
+
+      // 清空表单
+      document.getElementById('periodName').value = ''
+      document.getElementById('periodStartTime').value = ''
+      document.getElementById('periodEndTime').value = ''
+      document.getElementById('personnelSearch').value = ''
+
+      // 隐藏删除按钮
+      document.getElementById('deletePeriodBtn').classList.add('hidden')
+
+      // 渲染人员列表
+      renderPersonnelCheckboxes([])
+
+      // 显示表单弹窗
+      const formModal = document.getElementById('periodFormModal')
+      formModal.classList.remove('hidden')
+      formModal.classList.add('flex')
+    }
+
+    // 编辑时段
+    function editPeriod(periodId) {
+      editingPeriodId = periodId
+      currentFilter = { search: '', department: '' }
+
+      // 获取时段数据
+      const period = appData.scheduleConfig[scheduleModalSelectedDay].find(p => p.id === periodId)
+      if (!period) return
+
+      // 更新表单标题
+      document.getElementById('periodFormTitle').textContent = '编辑时段'
+
+      // 填充表单数据
+      document.getElementById('periodName').value = period.name
+      document.getElementById('periodStartTime').value = period.startTime
+      document.getElementById('periodEndTime').value = period.endTime
+      document.getElementById('personnelSearch').value = ''
+
+      // 显示删除按钮
+      document.getElementById('deletePeriodBtn').classList.remove('hidden')
+
+      // 渲染人员列表并选中已有人员
+      renderPersonnelCheckboxes(period.personnel)
+
+      // 显示表单弹窗
+      const formModal = document.getElementById('periodFormModal')
+      formModal.classList.remove('hidden')
+      formModal.classList.add('flex')
+    }
+
+    // 关闭时段表单
+    function closePeriodForm() {
+      const formModal = document.getElementById('periodFormModal')
+      formModal.classList.add('hidden')
+      formModal.classList.remove('flex')
+
+      editingPeriodId = null
+    }
+
+    // 保存时段
+    function savePeriod() {
+      // 获取表单数据
+      const name = document.getElementById('periodName').value.trim()
+      const startTime = document.getElementById('periodStartTime').value
+      const endTime = document.getElementById('periodEndTime').value
+
+      // 验证
+      if (!name) {
+        alert('请输入时段名称')
+        return
+      }
+      if (!startTime || !endTime) {
+        alert('请选择时间范围')
+        return
+      }
+
+      // 获取选中的人员
+      const checkboxes = document.querySelectorAll('.personnel-checkbox:checked')
+      const selectedPersonnel = Array.from(checkboxes).map(cb => parseInt(cb.value))
+
+      if (selectedPersonnel.length === 0) {
+        alert('请至少选择一位人员')
+        return
+      }
+
+      // 创建时段对象
+      const periodData = {
+        id: editingPeriodId || `period_${periodIdCounter++}`,
+        name,
+        startTime,
+        endTime,
+        personnel: selectedPersonnel
+      }
+
+      // 更新数据
+      if (!appData.scheduleConfig[scheduleModalSelectedDay]) {
+        appData.scheduleConfig[scheduleModalSelectedDay] = []
+      }
+
+      if (editingPeriodId) {
+        // 编辑模式：找到并更新
+        const index = appData.scheduleConfig[scheduleModalSelectedDay].findIndex(p => p.id === editingPeriodId)
+        if (index !== -1) {
+          appData.scheduleConfig[scheduleModalSelectedDay][index] = periodData
+        }
+      } else {
+        // 添加模式：直接添加
+        appData.scheduleConfig[scheduleModalSelectedDay].push(periodData)
+      }
+
+      // 保存数据
+      saveData(appData)
+
+      // 关闭表单
+      closePeriodForm()
+
+      // 重新渲染列表
+      renderSchedulePeriodsList()
+      renderWeekTabs()
+    }
+
+    // 删除时段
+    function deletePeriod() {
+      if (!editingPeriodId) return
+
+      if (!confirm('确定要删除这个时段吗？')) {
+        return
+      }
+
+      // 从数组中删除
+      const periods = appData.scheduleConfig[scheduleModalSelectedDay]
+      const index = periods.findIndex(p => p.id === editingPeriodId)
+
+      if (index !== -1) {
+        periods.splice(index, 1)
+      }
+
+      // 保存数据
+      saveData(appData)
+
+      // 关闭表单
+      closePeriodForm()
+
+      // 重新渲染列表
+      renderSchedulePeriodsList()
+      renderWeekTabs()
+    }
+
+    // 保存配置
+    function saveScheduleConfig() {
+      saveData(appData)
+
+      // 关闭弹窗
+      closeScheduleModal()
+
+      // 刷新主界面
+      renderWeekNavigation()
+      renderPeriodsList()
+    }
+
+    // 绑定排班管理按钮事件
+    document.getElementById('scheduleManageBtn').addEventListener('click', openScheduleModal)
+  </script>
+</body>
+</html>
