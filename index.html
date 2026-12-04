@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凡人修仙传 · 角色图鉴</title>
+<meta name="description" content="《凡人修仙传》动画角色图鉴：韩立、南宫婉、墨大夫、紫灵、银月、玄骨上人等 18 位登场人物，点击卡片查看立绘与生平。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --ink:#070a0c; --ink-2:#0b1014; --ink-3:#101820;
+    --gold:#c8a464; --jade:#5ab3a0; --red:#a8453c;
+    --text:#e2e8ea; --dim:#8b989e;
+    --line:rgba(200,164,100,.18);
+    --serif:'Noto Serif SC','Songti SC','STSong',serif;
+    --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);
+    font-weight:300;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 520px at 12% -6%, rgba(90,179,160,.10), transparent 62%),
+      radial-gradient(760px 480px at 92% 4%, rgba(200,164,100,.09), transparent 60%),
+      radial-gradient(1000px 700px at 50% 120%, rgba(168,69,60,.06), transparent 65%);
+    background-attachment:fixed;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
+    mix-blend-mode:overlay;
+  }
+  ::selection{background:rgba(200,164,100,.3);color:#fff}
+  a{color:inherit}
+
+  /* ============ 顶部栏 ============ */
+  .topbar{
+    position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:18px;
+    padding:13px 34px;background:rgba(7,10,12,.84);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-seal{
+    width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;
+    border:1px solid rgba(168,69,60,.85);color:#c9564a;
+    font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:0;
+    background:rgba(168,69,60,.08);
+  }
+  .brand-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .brand-text h1{margin:0;font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.32em;white-space:nowrap}
+  .brand-text p{margin:0;font-size:10px;letter-spacing:.22em;color:var(--dim);white-space:nowrap}
+  .search{
+    margin-left:auto;display:flex;align-items:center;gap:9px;
+    border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);
+    padding:8px 13px;transition:border-color .25s;
+  }
+  .search:focus-within{border-color:rgba(200,164,100,.55)}
+  .search svg{width:14px;height:14px;flex:0 0 14px;stroke:var(--dim);fill:none;stroke-width:1.6}
+  .search input{
+    width:190px;border:0;outline:none;background:none;color:var(--text);
+    font-family:var(--sans);font-size:12.5px;letter-spacing:.05em;
+  }
+  .search input::placeholder{color:#5d686d;letter-spacing:.1em}
+  .count{font-size:11px;letter-spacing:.18em;color:var(--dim);font-family:'Courier New',monospace;white-space:nowrap}
+
+  /* ============ Hero ============ */
+  .hero{position:relative;overflow:hidden;padding:104px 34px 76px;border-bottom:1px solid var(--line);z-index:1}
+  .hero-mountains{
+    position:absolute;left:0;right:0;bottom:-2px;width:100%;height:74%;
+    opacity:.5;pointer-events:none;
+  }
+  .hero-inner{position:relative;max-width:1180px;margin:0 auto;z-index:2}
+  .hero-eyebrow{
+    display:block;font-size:11px;letter-spacing:.52em;color:var(--gold);
+    margin-bottom:26px;text-transform:uppercase;
+  }
+  .hero-title{margin:0;font-family:var(--serif);line-height:1.02;font-weight:900}
+  .hero-title .line-1{
+    display:block;font-size:clamp(46px,8.2vw,104px);letter-spacing:.1em;
+    background:linear-gradient(180deg,#f2f7f7 12%,#c9d5d6 58%,#879798 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-title .line-2{
+    display:block;margin-top:16px;font-size:clamp(15px,2vw,22px);
+    letter-spacing:.72em;color:var(--gold);font-weight:600;
+  }
+  .hero-sub{
+    max-width:566px;margin:34px 0 0;font-size:13.5px;line-height:2.15;
+    color:#a9b5b9;letter-spacing:.04em;
+  }
+  .hero-stats{display:flex;flex-wrap:wrap;gap:52px;margin:44px 0 0}
+  .hero-stats div{display:flex;flex-direction:column;gap:6px}
+  .hero-stats strong{font-family:var(--serif);font-size:27px;font-weight:700;color:var(--gold);letter-spacing:.04em;line-height:1}
+  .hero-stats em{font-style:normal;font-size:10.5px;letter-spacing:.24em;color:var(--dim)}
+  .hero-seal{
+    position:absolute;right:0;top:50%;transform:translateY(-50%);
+    width:92px;height:184px;border:1px solid rgba(168,69,60,.55);
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(201,86,74,.82);font-family:var(--serif);font-size:19px;
+    letter-spacing:.36em;writing-mode:vertical-rl;opacity:.8;
+    background:linear-gradient(180deg,rgba(168,69,60,.10),rgba(168,69,60,.02));
+  }
+
+  /* ============ 筛选 ============ */
+  .filters{
+    position:relative;z-index:5;max-width:1180px;margin:0 auto;
+    padding:34px 34px 4px;display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+  }
+  .filter{
+    padding:8px 17px;border:1px solid rgba(255,255,255,.11);background:transparent;
+    color:var(--dim);font-family:var(--sans);font-size:12px;letter-spacing:.16em;
+    cursor:pointer;transition:color .25s,border-color .25s,background .25s;border-radius:0;
+  }
+  .filter:hover{color:var(--gold);border-color:rgba(200,164,100,.5)}
+  .filter.active{background:var(--gold);border-color:var(--gold);color:#090d0f;font-weight:500}
+  .filter-note{margin-left:auto;font-size:10.5px;letter-spacing:.16em;color:#5d686d}
+
+  /* ============ 卡片网格 ============ */
+  .grid{
+    max-width:1180px;margin:0 auto;padding:22px 34px 96px;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:24px;
+  }
+  .card{
+    position:relative;cursor:pointer;background:var(--ink-2);
+    border:1px solid rgba(255,255,255,.07);
+    transition:transform .4s cubic-bezier(.2,.75,.2,1),border-color .4s,box-shadow .4s;
+  }
+  .card:hover{transform:translateY(-7px);border-color:rgba(200,164,100,.5);box-shadow:0 30px 60px -34px #000}
+  .card:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+  .card-media{position:relative;aspect-ratio:3/4;overflow:hidden;background:#080d11}
+  .card-media img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    filter:saturate(.9) brightness(.96);
+    transition:transform .9s cubic-bezier(.2,.75,.2,1),filter .5s;
+  }
+  .card:hover .card-media img{transform:scale(1.07);filter:saturate(1.06) brightness(1.04)}
+  .card-media::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(7,10,12,.97) 0%,rgba(7,10,12,.42) 40%,rgba(7,10,12,0) 68%);
+  }
+  .card-no{
+    position:absolute;top:12px;left:14px;z-index:2;
+    font-family:'Courier New',monospace;font-size:11px;letter-spacing:.2em;
+    color:rgba(226,232,234,.7);text-shadow:0 1px 6px rgba(0,0,0,.8);
+  }
+  .card-camp{
+    position:absolute;top:10px;right:11px;z-index:2;
+    font-size:10px;letter-spacing:.18em;padding:3px 8px;
+    color:var(--gold);border:1px solid rgba(200,164,100,.38);
+    background:rgba(7,10,12,.5);backdrop-filter:blur(3px);
+  }
+  .card-hint{
+    position:absolute;right:14px;bottom:12px;z-index:3;
+    font-size:10px;letter-spacing:.22em;color:var(--gold);
+    opacity:0;transform:translateY(7px);transition:opacity .35s,transform .35s;
+  }
+  .card:hover .card-hint{opacity:1;transform:translateY(0)}
+  .card-body{padding:15px 16px 19px;border-top:1px solid rgba(200,164,100,.14)}
+  .card-name{margin:0 0 7px;font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.14em;line-height:1.2}
+  .card-title{margin:0 0 7px;font-size:11.5px;letter-spacing:.05em;color:var(--gold);line-height:1.6}
+  .card-alias{margin:0;font-size:10.5px;letter-spacing:.03em;color:#78858a;line-height:1.6;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card.is-hidden{display:none}
+  .empty{
+    display:none;grid-column:1/-1;padding:80px 0;text-align:center;
+    font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:#5d686d;
+  }
+  .empty.show{display:block}
+
+  /* ============ 详情阅读层 ============ */
+  .reader{
+    position:fixed;inset:0;z-index:120;overflow-y:auto;overscroll-behavior:contain;
+    background:rgba(5,8,10,.975);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    opacity:0;visibility:hidden;transition:opacity .38s ease,visibility .38s ease;
+  }
+  .reader.open{opacity:1;visibility:visible}
+  .reader-bar{
+    position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding:15px 34px;
+    background:linear-gradient(rgba(5,8,10,.96),rgba(5,8,10,.55) 78%,transparent);
+  }
+  .reader-back{
+    border:1px solid rgba(200,164,100,.42);background:transparent;color:var(--gold);
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;padding:9px 17px;
+    cursor:pointer;transition:background .25s,color .25s;
+  }
+  .reader-back:hover{background:var(--gold);color:#090d0f}
+  .reader-index{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.26em;color:var(--dim)}
+
+  .panel{display:none;max-width:1180px;margin:0 auto;padding:18px 34px 96px}
+  .panel.active{display:block;animation:panelIn .5s ease both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .panel-inner{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:54px;align-items:start}
+
+  .gallery{position:sticky;top:80px}
+  .main-shot{
+    position:relative;aspect-ratio:4/5;overflow:hidden;
+    border:1px solid rgba(200,164,100,.18);background:#080d11;
+  }
+  .main-shot::after{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 90px 20px rgba(0,0,0,.45);
+  }
+  .main-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s ease}
+  .thumbs{display:flex;gap:11px;margin-top:12px;flex-wrap:wrap}
+  .thumb{
+    width:80px;height:80px;padding:0;border:1px solid rgba(255,255,255,.13);
+    background:none;cursor:pointer;overflow:hidden;opacity:.5;
+    transition:opacity .25s,border-color .25s,transform .25s;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb:hover{opacity:.85;transform:translateY(-2px)}
+  .thumb.active{opacity:1;border-color:var(--gold)}
+  .shot-note{margin:11px 0 0;font-size:10.5px;letter-spacing:.16em;color:#637076}
+
+  .info-head{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    padding-bottom:16px;border-bottom:1px solid var(--line);
+  }
+  .info-no{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.2em;color:var(--gold)}
+  .info-name{margin:0;font-family:var(--serif);font-size:clamp(36px,5vw,58px);font-weight:900;letter-spacing:.1em;line-height:1.1}
+  .info-en{font-size:10.5px;letter-spacing:.3em;color:#637076}
+  .info-title{margin:16px 0 18px;font-size:12.5px;letter-spacing:.1em;color:var(--gold);line-height:1.7}
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 26px}
+  .chips li{
+    border:1px solid rgba(90,179,160,.3);color:#8fd3c5;
+    font-size:10.5px;letter-spacing:.16em;padding:4px 10px;background:rgba(90,179,160,.045);
+  }
+  .para{margin:0 0 17px;font-size:14px;line-height:2.1;color:#c2ccd0;letter-spacing:.02em;text-align:justify}
+  .facts{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:28px 0 26px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07);
+  }
+  .facts>div{background:var(--ink-2);padding:12px 15px;display:flex;align-items:baseline;gap:12px}
+  .facts dt{flex:0 0 auto;margin:0;font-size:10.5px;letter-spacing:.16em;color:#6d7a7f}
+  .facts dd{margin:0;font-size:12.5px;line-height:1.5;color:var(--text)}
+  .rel h4{margin:0 0 12px;font-size:11px;font-weight:500;letter-spacing:.26em;color:var(--gold)}
+  .rel ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:9px}
+  .rel li{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.09);padding:8px 12px;background:rgba(255,255,255,.015)}
+  .rel-name{font-size:12.5px;letter-spacing:.08em;color:var(--text)}
+  .rel-type{font-size:10.5px;letter-spacing:.05em;color:#6d7a7f}
+  .panel-nav{display:flex;gap:11px;margin-top:36px}
+  .ghost{
+    flex:1;padding:12px;border:1px solid rgba(200,164,100,.24);background:transparent;
+    color:#93a0a5;font-family:var(--sans);font-size:11.5px;letter-spacing:.18em;
+    cursor:pointer;transition:color .25s,border-color .25s,background .25s;
+  }
+  .ghost:hover{color:var(--gold);border-color:var(--gold);background:rgba(200,164,100,.06)}
+
+  /* ============ 页脚 ============ */
+  .site-foot{border-top:1px solid var(--line);padding:44px 34px 64px;text-align:center;position:relative;z-index:1}
+  .site-foot .foot-mark{font-family:var(--serif);font-size:13px;letter-spacing:.4em;color:var(--gold);margin:0 0 14px}
+  .site-foot p{margin:3px 0;font-size:10.5px;letter-spacing:.1em;color:#5a666b;line-height:1.9}
+
+  @media (max-width:980px){
+    .hero-seal{display:none}
+    .panel-inner{grid-template-columns:1fr;gap:30px}
+    .gallery{position:static}
+    .main-shot{aspect-ratio:3/4}
+  }
+  @media (max-width:760px){
+    .topbar{padding:11px 17px;flex-wrap:wrap;gap:10px}
+    .brand-text h1{font-size:12.5px;letter-spacing:.24em}
+    .brand-text p{display:none}
+    .search{margin-left:0;width:100%;order:3}
+    .search input{width:100%}
+    .count{font-size:10px;margin-left:auto}
+    .hero{padding:66px 18px 54px}
+    .hero-eyebrow{margin-bottom:20px;letter-spacing:.2em;font-size:10px;line-height:1.8}
+    .hero-title .line-2{letter-spacing:.44em;margin-top:12px}
+    .hero-sub{margin-top:24px;font-size:12.5px;line-height:2}
+    .hero-stats{gap:28px;margin-top:32px}
+    .hero-stats strong{font-size:21px}
+    .filters{padding:24px 18px 0;gap:7px}
+    .filter{padding:7px 12px;font-size:11px;letter-spacing:.1em}
+    .filter-note{display:none}
+    .grid{padding:18px 18px 70px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .card-name{font-size:18px;letter-spacing:.1em}
+    .card-title{font-size:10.5px;line-height:1.55}
+    .card-alias{display:none}
+    .card-body{padding:12px 12px 15px}
+    .reader-bar{padding:12px 18px}
+    .panel{padding:10px 18px 70px}
+    .facts{grid-template-columns:1fr}
+    .para{font-size:13.5px;line-height:2}
+    .thumbs{gap:8px}
+    .thumb{width:64px;height:64px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 顶部栏 ============ -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-seal">凡</span>
+    <div class="brand-text">
+      <h1><span>凡人修仙传 · 角色图鉴</span></h1>
+      <p><span>MORTAL'S JOURNEY · CHARACTER ARCHIVE</span></p>
+    </div>
+  </div>
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+    <input id="searchInput" type="search" placeholder="搜索角色 / 别名 / 身份" autocomplete="off">
+  </label>
+  <span class="count" id="count">18 / 18</span>
+</header>
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <svg class="hero-mountains" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 372 L118 300 L188 332 L286 214 L356 286 L438 236 L520 322 L604 262 L688 338 L780 268 L862 330 L962 246 L1048 318 L1140 258 L1236 330 L1330 282 L1440 350 L1440 420 L0 420 Z" fill="#0d161b" opacity="0.9"/>
+    <path d="M0 400 L96 350 L196 386 L300 322 L402 372 L512 330 L620 388 L740 340 L860 390 L980 334 L1090 382 L1200 344 L1310 388 L1440 356 L1440 420 L0 420 Z" fill="#111b21" opacity="0.95"/>
+    <path d="M0 414 L140 386 L286 412 L430 380 L580 414 L730 384 L880 414 L1030 382 L1180 412 L1330 388 L1440 408 L1440 420 L0 420 Z" fill="#050809"/>
+  </svg>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">A Record of Mortals · 人界 / 乱星海 / 天南</span>
+    <h1 class="hero-title">
+      <span class="line-1">凡人修仙传</span>
+      <span class="line-2">角色图鉴</span>
+    </h1>
+    <p class="hero-sub">一个伪灵根少年，一只小瓶，一柄青竹蜂云剑。有人为了长生不择手段，有人为了一个人燃尽寿元。收录取材自动画已登场人物，点击卡片，看他们的立绘与生平。</p>
+    <div class="hero-stats">
+      <div><strong>18</strong><em>登场角色</em></div>
+      <div><strong>05</strong><em>阵营分野</em></div>
+      <div><strong>48</strong><em>剧照立绘</em></div>
+    </div>
+    <div class="hero-seal">凡人修仙</div>
+  </div>
+</section>
+
+<!-- ============ 筛选 ============ -->
+<div class="filters" id="filters">
+  <button class="filter active" type="button" data-camp="全部"><span>全部</span></button>
+  <button class="filter" type="button" data-camp="天南"><span>天南</span></button>
+  <button class="filter" type="button" data-camp="乱星海"><span>乱星海</span></button>
+  <button class="filter" type="button" data-camp="七玄门"><span>七玄门 / 凡俗</span></button>
+  <button class="filter" type="button" data-camp="魔道"><span>魔道</span></button>
+  <span class="filter-note">点击卡片查看详情</span>
+</div>
+
+<!-- ============ 角色卡片 ============ -->
+<main class="grid" id="grid">
+      <article class="card" data-id="hanli" data-cat="天南">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M6y3bszrbobltZxGMjXc5p5Un8X" alt="韩立定妆图" loading="lazy">
+          <span class="card-no">01</span>
+          <span class="card-camp">天南</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>韩立</span></h3>
+          <p class="card-title"><span>主角 · 黄枫谷修士 → 落云宗长老</span></p>
+          <p class="card-alias"><span>二愣子 / 韩跑跑 / 韩老魔 / 韩天尊</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="nangongwan" data-cat="天南">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FIsvbWnbhoyU6tx4uzUcCgNAnJc" alt="南宫婉定妆图" loading="lazy">
+          <span class="card-no">02</span>
+          <span class="card-camp">天南</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>南宫婉</span></h3>
+          <p class="card-title"><span>掩月宗结丹长老 · 天南第一美人</span></p>
+          <p class="card-alias"><span>婉儿</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="mojuren" data-cat="七玄门">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ARLvbSwL4oQOgUxg8pScnX0Mne2" alt="墨居仁定妆图" loading="lazy">
+          <span class="card-no">03</span>
+          <span class="card-camp">七玄门</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>墨居仁</span></h3>
+          <p class="card-title"><span>惊蛟会创始人 · 七玄门神医</span></p>
+          <p class="card-alias"><span>墨大夫 / 墨老</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="zhangtie" data-cat="七玄门">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QX5lbmXrZofQOuxYJICcdnulnsh" alt="张铁定妆图" loading="lazy">
+          <span class="card-no">04</span>
+          <span class="card-camp">七玄门</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>张铁</span></h3>
+          <p class="card-title"><span>七玄门弟子 · 韩立师弟</span></p>
+          <p class="card-alias"><span>曲魂</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="lifeiyu" data-cat="七玄门">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HOw1bZwm1o8NS0xwGsnciCXdngh" alt="厉飞雨定妆图" loading="lazy">
+          <span class="card-no">05</span>
+          <span class="card-camp">七玄门</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>厉飞雨</span></h3>
+          <p class="card-title"><span>七玄门七绝堂弟子</span></p>
+          <p class="card-alias"><span>厉虎</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="chenqiaoqian" data-cat="天南">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZBSAbQNbxoZJxHxDucDc88N8nBb" alt="陈巧倩定妆图" loading="lazy">
+          <span class="card-no">06</span>
+          <span class="card-camp">天南</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>陈巧倩</span></h3>
+          <p class="card-title"><span>黄枫谷修士 · 陈家中人</span></p>
+          <p class="card-alias"><span>陈师姐</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="dongxuaner" data-cat="天南">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AnmMbB7vOoPUuTxoNRZc2eL3nrc" alt="董萱儿定妆图" loading="lazy">
+          <span class="card-no">07</span>
+          <span class="card-camp">天南</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>董萱儿</span></h3>
+          <p class="card-title"><span>黄枫谷女修 → 合欢宗</span></p>
+          <p class="card-alias"><span>萱儿</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="mocaihuan" data-cat="七玄门">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OYDUbPSMIod2sVxE8gtcPhktnkN" alt="墨彩环定妆图" loading="lazy">
+          <span class="card-no">08</span>
+          <span class="card-camp">七玄门</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>墨彩环</span></h3>
+          <p class="card-title"><span>墨居仁之女 · 凡人</span></p>
+          <p class="card-alias"><span>彩环</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="ziling" data-cat="乱星海">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MYBYbC5g6o3W42xsS7uckcZMnLh" alt="紫灵定妆图" loading="lazy">
+          <span class="card-no">09</span>
+          <span class="card-camp">乱星海</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>紫灵</span></h3>
+          <p class="card-title"><span>乱星海女修 · 妙音门</span></p>
+          <p class="card-alias"><span>紫灵仙子</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="yuanyao" data-cat="乱星海">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P92fbxflWo4biMxjplUcmjC1noR" alt="元瑶定妆图" loading="lazy">
+          <span class="card-no">10</span>
+          <span class="card-camp">乱星海</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>元瑶</span></h3>
+          <p class="card-title"><span>乱星海女修</span></p>
+          <p class="card-alias"><span>—</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="yinyue" data-cat="乱星海">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XFdvbZ461oKFGxx9yoocthGmnBr" alt="银月定妆图" loading="lazy">
+          <span class="card-no">11</span>
+          <span class="card-camp">乱星海</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>银月</span></h3>
+          <p class="card-title"><span>银月狼族圣女 · 青竹蜂云剑器灵</span></p>
+          <p class="card-alias"><span>玲珑 / 狼首玉如意器灵</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="hanyunzhi" data-cat="天南">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YYoMbz2y7opdiYx7I4KcsC5hn1d" alt="菡云芝定妆图" loading="lazy">
+          <span class="card-no">12</span>
+          <span class="card-camp">天南</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>菡云芝</span></h3>
+          <p class="card-title"><span>灵兽山 → 御灵宗弟子</span></p>
+          <p class="card-alias"><span>—</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="lihuayuan" data-cat="天南">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KMMwbTr58olEYqxZ4SRcLkUon9d" alt="李化元定妆图" loading="lazy">
+          <span class="card-no">13</span>
+          <span class="card-camp">天南</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>李化元</span></h3>
+          <p class="card-title"><span>黄枫谷结丹修士 · 韩立记名师父</span></p>
+          <p class="card-alias"><span>李师叔</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="hongfu" data-cat="天南">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Yow1bN59AoQud4xQIf8cdsJsnJb" alt="红拂定妆图" loading="lazy">
+          <span class="card-no">14</span>
+          <span class="card-camp">天南</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>红拂</span></h3>
+          <p class="card-title"><span>黄枫谷第一结丹女修</span></p>
+          <p class="card-alias"><span>红拂师伯</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="xuangu" data-cat="魔道">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LgEmbmjk3owW1XxrCfBcruuynbb" alt="玄骨上人定妆图" loading="lazy">
+          <span class="card-no">15</span>
+          <span class="card-camp">魔道</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>玄骨上人</span></h3>
+          <p class="card-title"><span>玄阴岛主 · 乱星海魔道巨擘</span></p>
+          <p class="card-alias"><span>萧诧</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="jiyin" data-cat="魔道">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ee2Sb5gJmonVjtxC8fSc6tjSnea" alt="极阴祖师定妆图" loading="lazy">
+          <span class="card-no">16</span>
+          <span class="card-camp">魔道</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>极阴祖师</span></h3>
+          <p class="card-title"><span>极阴岛岛主 · 乱星海魔修</span></p>
+          <p class="card-alias"><span>极阴老祖</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="jinguang" data-cat="七玄门">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OUmkbnjDCox37hxnM6XchEnOnhc" alt="金光上人定妆图" loading="lazy">
+          <span class="card-no">17</span>
+          <span class="card-camp">七玄门</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>金光上人</span></h3>
+          <p class="card-title"><span>秦岭秦家子弟 · 炼气修士</span></p>
+          <p class="card-alias"><span>—</span></p>
+        </div>
+      </article>
+      <article class="card" data-id="wangchan" data-cat="魔道">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G29Nbqqp3oLp8Fx3t9dcqJEqnjc" alt="王蝉定妆图" loading="lazy">
+          <span class="card-no">18</span>
+          <span class="card-camp">魔道</span>
+          <span class="card-hint">查看图鉴</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name"><span>王蝉</span></h3>
+          <p class="card-title"><span>鬼灵门少主 · 魔道</span></p>
+          <p class="card-alias"><span>鬼灵门少主</span></p>
+        </div>
+      </article>
+  <p class="empty" id="empty"><span>没有找到匹配的修士</span></p>
+</main>
+
+<!-- ============ 详情阅读层 ============ -->
+<div class="reader" id="reader" aria-hidden="true">
+  <div class="reader-bar">
+    <button class="reader-back" id="closeReader" type="button"><span>← 返回图鉴</span></button>
+    <span class="reader-index" id="readerIndex">01 / 18</span>
+  </div>
+      <article class="panel" id="panel-hanli" data-id="hanli" data-prev="wangchan" data-next="nangongwan">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M6y3bszrbobltZxGMjXc5p5Un8X" alt="韩立主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看韩立第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M6y3bszrbobltZxGMjXc5p5Un8X" alt="韩立剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看韩立第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Kzhlbh6Xho1sYBxvkl6c56k1nBg" alt="韩立剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看韩立第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TCEwbofjPoSVwKxIWuTcT6A7ngb" alt="韩立剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">01</span>
+              <h2 class="info-name"><span>韩立</span></h2>
+              <span class="info-en">HAN LI</span>
+            </div>
+            <p class="info-title"><span>主角 · 黄枫谷修士 → 落云宗长老</span></p>
+            <ul class="chips"><li><span>谨慎</span></li><li><span>隐忍</span></li><li><span>果决</span></li><li><span>长情</span></li></ul>
+          <p class="para">天南越国镜州青牛镇五里沟人，小名二愣子，木水火土四灵根缺金，是修仙界最不起眼的「伪灵根」。十岁被三叔送进七玄门，拜墨大夫学医，也从那本《长春功》开始，踏上了这条路。</p>
+          <p class="para">他不逞英雄、不好面子，凡事先算退路；因为跑得快、活得久，被道友戏称「韩跑跑」。可真遇事从不含糊：灭金光上人、斩陆师兄、血色试炼里搏命夺丹，从黄枫谷走到乱星海，再走回天南。</p>
+          <p class="para">一只不起眼的小瓶、一柄青竹蜂云剑，是他最深的底牌。谨慎多疑是墨大夫留给他的「遗产」，也是他活到最后的理由。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>天南</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>炼气 → 筑基 → 结丹 → 元婴</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>钱文青</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>七玄门 · 墨大夫收徒</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">南宫婉</span><span class="rel-type">道侣</span></li><li><span class="rel-name">墨居仁</span><span class="rel-type">授业之师 / 夺舍之敌</span></li><li><span class="rel-name">厉飞雨</span><span class="rel-type">挚友</span></li><li><span class="rel-name">张铁</span><span class="rel-type">师弟</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-nangongwan" data-id="nangongwan" data-prev="hanli" data-next="mojuren">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FIsvbWnbhoyU6tx4uzUcCgNAnJc" alt="南宫婉主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看南宫婉第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FIsvbWnbhoyU6tx4uzUcCgNAnJc" alt="南宫婉剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看南宫婉第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JiH4bXRtVohcg8x9l5Rcjjetngh" alt="南宫婉剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看南宫婉第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ds3mb39iGo6oqOxD2PmcQ3gFnuh" alt="南宫婉剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">02</span>
+              <h2 class="info-name"><span>南宫婉</span></h2>
+              <span class="info-en">NANGONG WAN</span>
+            </div>
+            <p class="info-title"><span>掩月宗结丹长老 · 天南第一美人</span></p>
+            <ul class="chips"><li><span>清冷</span></li><li><span>骄傲</span></li><li><span>执着</span></li><li><span>深情</span></li></ul>
+          <p class="para">掩月宗的天之骄女，修《素女轮回功》，每逢轮回期法力会跌回炼气期。血色禁地中，她以低阶修为混入试炼，与筑基初期的韩立相遇，一场阴差阳错，情根深种。</p>
+          <p class="para">她比韩立更早站上高处，也更早被宗门规矩捆住。师姐逼婚、边界大战被封魂咒，几番生死之后，才等来那个从乱星海归来的元婴修士。</p>
+          <p class="para">「天南第一美人」是旁人的说法，她自己在意的只有两件事：道心，和那个人。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>天南</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>结丹 → 元婴 → 太乙境</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>李诗萌</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>血色禁地试炼</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">道侣</span></li><li><span class="rel-name">墨彩环</span><span class="rel-type">前世之说</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-mojuren" data-id="mojuren" data-prev="nangongwan" data-next="zhangtie">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ARLvbSwL4oQOgUxg8pScnX0Mne2" alt="墨居仁主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看墨居仁第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ARLvbSwL4oQOgUxg8pScnX0Mne2" alt="墨居仁剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看墨居仁第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HNzibrNofo0ZpkxtwXecQ7bSngh" alt="墨居仁剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看墨居仁第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VEkGbJ9jQozK66xjscZcyc5rnyy" alt="墨居仁剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">03</span>
+              <h2 class="info-name"><span>墨居仁</span></h2>
+              <span class="info-en">MO JU REN</span>
+            </div>
+            <p class="info-title"><span>惊蛟会创始人 · 七玄门神医</span></p>
+            <ul class="chips"><li><span>老谋深算</span></li><li><span>狠辣</span></li><li><span>执念</span></li><li><span>悲剧</span></li></ul>
+          <p class="para">岚州三霸之一，一手「魔银手」打出来的惊蛟会。因觊觎长生暗算修仙者余子童，反被其元神入体、种下血箭阴魂咒——三十七岁的人，看着像七十岁。</p>
+          <p class="para">他化名「墨大夫」隐居七玄门，凭医术被奉为神医，收韩立、张铁为徒，传《长春功》。张铁无灵根，被炼成傀儡「曲魂」；韩立有灵根，被他视作夺舍的炉鼎。</p>
+          <p class="para">夺舍之夜，他短暂恢复了中年本貌，也输掉了一切。留下的那本笔记，成了韩立修仙路上的第一本教科书。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>七玄门</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>凡人（借余子童之力）</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>杨默</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>七玄门 · 收韩立为徒</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">徒弟 / 夺舍目标</span></li><li><span class="rel-name">张铁</span><span class="rel-type">徒弟 / 傀儡素材</span></li><li><span class="rel-name">余子童</span><span class="rel-type">共生</span></li><li><span class="rel-name">墨彩环</span><span class="rel-type">女儿</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-zhangtie" data-id="zhangtie" data-prev="mojuren" data-next="lifeiyu">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QX5lbmXrZofQOuxYJICcdnulnsh" alt="张铁主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看张铁第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QX5lbmXrZofQOuxYJICcdnulnsh" alt="张铁剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看张铁第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HW78bVpqmopwG1xZCz1cNAHhnud" alt="张铁剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看张铁第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZDSfbaPTUoP9mkx4fxBczOE5nye" alt="张铁剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">04</span>
+              <h2 class="info-name"><span>张铁</span></h2>
+              <span class="info-en">ZHANG TIE</span>
+            </div>
+            <p class="info-title"><span>七玄门弟子 · 韩立师弟</span></p>
+            <ul class="chips"><li><span>憨直</span></li><li><span>忠厚</span></li><li><span>遗憾</span></li></ul>
+          <p class="para">与韩立同期拜入墨大夫门下，练的是不靠灵根的《象甲功》，一身横练筋骨，性子却最憨。</p>
+          <p class="para">因为没有灵根，他被墨大夫炼成了没有魂魄的傀儡「曲魂」。此后这具躯壳替韩立挡刀、护过墨府，也在凡间娶妻生子，替他活过一段寻常人的日子。</p>
+          <p class="para">「曲魂」二字，取的是魂不得全。韩立留着它，像留着一个没能好好告别的兄弟。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>七玄门</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>凡人（修《象甲功》）</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>—</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>七玄门 · 同拜墨大夫门下</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">师兄 / 主人</span></li><li><span class="rel-name">墨居仁</span><span class="rel-type">师父 / 炼魂者</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-lifeiyu" data-id="lifeiyu" data-prev="zhangtie" data-next="chenqiaoqian">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HOw1bZwm1o8NS0xwGsnciCXdngh" alt="厉飞雨主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看厉飞雨第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HOw1bZwm1o8NS0xwGsnciCXdngh" alt="厉飞雨剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看厉飞雨第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R0M2bdUPno5CcnxNakVczK5Rnpf" alt="厉飞雨剧照2"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 2 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">05</span>
+              <h2 class="info-name"><span>厉飞雨</span></h2>
+              <span class="info-en">LI FEI YU</span>
+            </div>
+            <p class="info-title"><span>七玄门七绝堂弟子</span></p>
+            <ul class="chips"><li><span>好胜</span></li><li><span>义气</span></li><li><span>拼命</span></li></ul>
+          <p class="para">与韩立同年上山，入门考核没过，只能做记名弟子。为了证明自己，他偷服抽髓丸搏命，半年后一鸣惊人。</p>
+          <p class="para">风雷刀法、七绝堂、江湖「厉虎」的名号，都是他自己一刀一刀砍出来的。韩立在外行走常冒用他的名字，「杀人放火厉飞雨，万人敬仰韩天尊」的梗由此而来。</p>
+          <p class="para">一个凡俗武者，和一位修仙者，做了最像朋友的朋友。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>七玄门</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>凡人武者</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>杨天翔</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>七玄门 · 入门考核</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">挚友</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-chenqiaoqian" data-id="chenqiaoqian" data-prev="lifeiyu" data-next="dongxuaner">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZBSAbQNbxoZJxHxDucDc88N8nBb" alt="陈巧倩主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看陈巧倩第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZBSAbQNbxoZJxHxDucDc88N8nBb" alt="陈巧倩剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看陈巧倩第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MNdlb6AJmosddnx7IzHcJV9Pnbh" alt="陈巧倩剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看陈巧倩第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TABFb1Da0omKqfxGG4McigdRnvd" alt="陈巧倩剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">06</span>
+              <h2 class="info-name"><span>陈巧倩</span></h2>
+              <span class="info-en">CHEN QIAO QIAN</span>
+            </div>
+            <p class="info-title"><span>黄枫谷修士 · 陈家中人</span></p>
+            <ul class="chips"><li><span>清冷</span></li><li><span>隐忍</span></li><li><span>意难平</span></li></ul>
+          <p class="para">黄枫谷女修，初登场时与陆师兄结为道侣，却因筑基丹之争被暗下杀手，幸为韩立所救。</p>
+          <p class="para">血色试炼之后，她像是换了一个人：话少了，眼神冷了，对男修敬而远之。菊山一别，此生再未相见。</p>
+          <p class="para">在韩立漫长的修仙路上，她只是很短的一段；可在许多人心里，她是那个「如果」。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>天南</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>炼气 → 筑基</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>—</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>黄枫谷 · 坊市归途</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">救命恩人 / 故人</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-dongxuaner" data-id="dongxuaner" data-prev="chenqiaoqian" data-next="mocaihuan">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AnmMbB7vOoPUuTxoNRZc2eL3nrc" alt="董萱儿主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看董萱儿第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AnmMbB7vOoPUuTxoNRZc2eL3nrc" alt="董萱儿剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看董萱儿第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ARoabc9fqoOvUAxmVL0cOeLMnMe" alt="董萱儿剧照2"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 2 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">07</span>
+              <h2 class="info-name"><span>董萱儿</span></h2>
+              <span class="info-en">DONG XUAN ER</span>
+            </div>
+            <p class="info-title"><span>黄枫谷女修 → 合欢宗</span></p>
+            <ul class="chips"><li><span>娇蛮</span></li><li><span>媚体</span></li><li><span>任性</span></li></ul>
+          <p class="para">红拂与合欢宗云露老魔的私生女，天生媚体，修《驻颜炼春决》，生得昳丽，性子也骄纵。</p>
+          <p class="para">她喜欢逗弄男修，也真心把韩立当过可以托付的人。燕家堡一行同生共死，终究还是各走各路。</p>
+          <p class="para">后来她入了合欢宗，成了另一副模样。少年时那点真心，散在风里。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>天南</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>炼气 → 筑基</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>徐佳琦</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>黄枫谷 · 燕家堡之行</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">红拂</span><span class="rel-type">母亲</span></li><li><span class="rel-name">韩立</span><span class="rel-type">同行者</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-mocaihuan" data-id="mocaihuan" data-prev="dongxuaner" data-next="ziling">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OYDUbPSMIod2sVxE8gtcPhktnkN" alt="墨彩环主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看墨彩环第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OYDUbPSMIod2sVxE8gtcPhktnkN" alt="墨彩环剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看墨彩环第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tu91bl7Xdo7zCJxv3QLcZQ3gnie" alt="墨彩环剧照2"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 2 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">08</span>
+              <h2 class="info-name"><span>墨彩环</span></h2>
+              <span class="info-en">MO CAI HUAN</span>
+            </div>
+            <p class="info-title"><span>墨居仁之女 · 凡人</span></p>
+            <ul class="chips"><li><span>温柔</span></li><li><span>清醒</span></li><li><span>意难平</span></li></ul>
+          <p class="para">墨府三小姐，生来没有灵根，注定一生为凡人。嘉元城初见，她把这个话不多、会看病的年轻人记在了心里。</p>
+          <p class="para">墨府被五色门灭门后，她流落江湖，在燕家堡与韩立重逢。她想跟他走，他答不上来——修仙者和凡人，本就是两条路。</p>
+          <p class="para">有传说她的转世，成了后来的南宫婉。这一世的遗憾，被写进了下一世。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>七玄门</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>凡人</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>—</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>嘉元城 · 墨府</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">墨居仁</span><span class="rel-type">父亲</span></li><li><span class="rel-name">韩立</span><span class="rel-type">心上人</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-ziling" data-id="ziling" data-prev="mocaihuan" data-next="yuanyao">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MYBYbC5g6o3W42xsS7uckcZMnLh" alt="紫灵主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看紫灵第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MYBYbC5g6o3W42xsS7uckcZMnLh" alt="紫灵剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看紫灵第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BWzYbZ8A1ouxWhxeoppciDgKnBd" alt="紫灵剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看紫灵第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EZfbbgIiAojZdrxR20TcCWrrnld" alt="紫灵剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">09</span>
+              <h2 class="info-name"><span>紫灵</span></h2>
+              <span class="info-en">ZI LING</span>
+            </div>
+            <p class="info-title"><span>乱星海女修 · 妙音门</span></p>
+            <ul class="chips"><li><span>神秘</span></li><li><span>聪慧</span></li><li><span>独立</span></li></ul>
+          <p class="para">紫衣、面纱、紫眸，乱星海最让人记不住脸、却忘不掉的身影。她与韩立在乱星海相识，几次交易，几次并肩。</p>
+          <p class="para">她不是谁的附庸，做事有自己的算盘和底线。韩立结丹之后再遇，她已是妙音门中说得上话的人物。</p>
+          <p class="para">「紫灵」两个字，在乱星海既是名号，也是护身符。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>乱星海</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>结丹 → 元婴</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>曾荣</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>乱星海 · 妙音门</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">红颜知己</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-yuanyao" data-id="yuanyao" data-prev="ziling" data-next="yinyue">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P92fbxflWo4biMxjplUcmjC1noR" alt="元瑶主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看元瑶第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P92fbxflWo4biMxjplUcmjC1noR" alt="元瑶剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看元瑶第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CGmLbh5iBoR0KDxAe07cnxmRntg" alt="元瑶剧照2"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 2 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">10</span>
+              <h2 class="info-name"><span>元瑶</span></h2>
+              <span class="info-en">YUAN YAO</span>
+            </div>
+            <p class="info-title"><span>乱星海女修</span></p>
+            <ul class="chips"><li><span>明艳</span></li><li><span>爽利</span></li><li><span>重情</span></li></ul>
+          <p class="para">黑金战袍、蓝眸高髻，是乱星海篇里辨识度极高的一位女修。</p>
+          <p class="para">她行事爽利，不爱绕弯子，与韩立的交集里带着几分江湖气。乱星海风浪太大，能活着再见的人，都算故人。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>乱星海</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>结丹</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>—</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>乱星海篇</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">故人</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-yinyue" data-id="yinyue" data-prev="yuanyao" data-next="hanyunzhi">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XFdvbZ461oKFGxx9yoocthGmnBr" alt="银月主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看银月第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XFdvbZ461oKFGxx9yoocthGmnBr" alt="银月剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看银月第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VW1IboAapoepn5x77n5cR0ZPnRh" alt="银月剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看银月第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R4yXbE00toYowOxgH9RcrVnCnfh" alt="银月剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">11</span>
+              <h2 class="info-name"><span>银月</span></h2>
+              <span class="info-en">YIN YUE</span>
+            </div>
+            <p class="info-title"><span>银月狼族圣女 · 青竹蜂云剑器灵</span></p>
+            <ul class="chips"><li><span>灵动</span></li><li><span>忠诚</span></li><li><span>千年孤寂</span></li></ul>
+          <p class="para">银月狼族圣女，因天奎狼王算计，精魂一分为二；又被魔界始祖元刹分魂夺舍，精魂炼成狼首玉如意的器灵，封在虚天鼎中。</p>
+          <p class="para">韩立探虚天殿得鼎，她才重见天日。人形是银发兽耳的少女，狐形通体银白。她认韩立为主，成了青竹蜂云剑的器灵，也成了他身边待得最久的「人」。</p>
+          <p class="para">从人界到灵界，她一路修到大乘。对韩立而言，她既是剑，也是伴。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>乱星海</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>器灵 → 大乘</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>青泯邑</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>虚天殿 · 虚天鼎</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">主人 / 同行者</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-hanyunzhi" data-id="hanyunzhi" data-prev="yinyue" data-next="lihuayuan">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YYoMbz2y7opdiYx7I4KcsC5hn1d" alt="菡云芝主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看菡云芝第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YYoMbz2y7opdiYx7I4KcsC5hn1d" alt="菡云芝剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看菡云芝第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H4ulbnBeUo30XrxcsT9cA2ZUn8b" alt="菡云芝剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看菡云芝第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LnNabqxLZoTAy9x2RqhcyfVwnsb" alt="菡云芝剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">12</span>
+              <h2 class="info-name"><span>菡云芝</span></h2>
+              <span class="info-en">HAN YUN ZHI</span>
+            </div>
+            <p class="info-title"><span>灵兽山 → 御灵宗弟子</span></p>
+            <ul class="chips"><li><span>清纯</span></li><li><span>灵秀</span></li><li><span>旧识</span></li></ul>
+          <p class="para">太南小会上，她一身黄衫、双丸子头，把金竺笔卖给韩立，只因觉得他像自己的哥哥。</p>
+          <p class="para">后来她拜入灵兽山，参加血色试炼，随宗门转投御灵宗。再见面时，已是另一番修为与心境。</p>
+          <p class="para">一个在韩立记忆里始终干净的少女。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>天南</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>炼气 → 筑基</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>—</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>太南小会</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">旧识</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-lihuayuan" data-id="lihuayuan" data-prev="hanyunzhi" data-next="hongfu">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KMMwbTr58olEYqxZ4SRcLkUon9d" alt="李化元主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看李化元第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KMMwbTr58olEYqxZ4SRcLkUon9d" alt="李化元剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看李化元第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TaQDbTVTvokz76xRK5tcskiznsg" alt="李化元剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看李化元第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KceVbUkOkoF1idxEvSmclOvMn5b" alt="李化元剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">13</span>
+              <h2 class="info-name"><span>李化元</span></h2>
+              <span class="info-en">LI HUA YUAN</span>
+            </div>
+            <p class="info-title"><span>黄枫谷结丹修士 · 韩立记名师父</span></p>
+            <ul class="chips"><li><span>护短</span></li><li><span>豁达</span></li><li><span>悲壮</span></li></ul>
+          <p class="para">黄枫谷结丹修士，收韩立为记名弟子，给了他在谷中立足的一点庇护。平日有点「双标」，护起自己人来却从不含糊。</p>
+          <p class="para">魔道入侵，黄枫谷溃败。他为救红拂，以结丹之躯硬撼元婴，燃尽寿元打出青元剑诀最后一式。</p>
+          <p class="para">「我辈修士，何惜一战。」这句话，是他留给天南的最后一句。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>天南</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>结丹</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>—</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>黄枫谷 · 收韩立为记名弟子</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">记名弟子</span></li><li><span class="rel-name">红拂</span><span class="rel-type">生死相托</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-hongfu" data-id="hongfu" data-prev="lihuayuan" data-next="xuangu">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Yow1bN59AoQud4xQIf8cdsJsnJb" alt="红拂主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看红拂第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Yow1bN59AoQud4xQIf8cdsJsnJb" alt="红拂剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看红拂第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C7XjbPhGmocI50x9uAxcjpfTncb" alt="红拂剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看红拂第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vwjjb9hXroPAr1xwGC4cWyjgnmf" alt="红拂剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">14</span>
+              <h2 class="info-name"><span>红拂</span></h2>
+              <span class="info-en">HONG FU</span>
+            </div>
+            <p class="info-title"><span>黄枫谷第一结丹女修</span></p>
+            <ul class="chips"><li><span>飒爽</span></li><li><span>果决</span></li><li><span>雷法</span></li></ul>
+          <p class="para">黄枫谷结丹女修，修雷法，一柄五雷鞭使得又狠又稳，是谷中战力最高的女修之一。</p>
+          <p class="para">魔道入侵时她殿后突围，与李化元在乱军之中相互奔赴。她与云露老魔育有一女董萱儿，这段旧事是她最不愿提的软肋。</p>
+          <p class="para">红衣、雷光、长鞭，是天南战场上最亮的一道。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>天南</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>结丹</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>—</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>黄枫谷 · 燕家堡之变</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">董萱儿</span><span class="rel-type">女儿</span></li><li><span class="rel-name">李化元</span><span class="rel-type">生死相托</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-xuangu" data-id="xuangu" data-prev="hongfu" data-next="jiyin">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LgEmbmjk3owW1XxrCfBcruuynbb" alt="玄骨上人主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看玄骨上人第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LgEmbmjk3owW1XxrCfBcruuynbb" alt="玄骨上人剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看玄骨上人第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CBszbd1bYokGiNxq8vmcgsvDnYg" alt="玄骨上人剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看玄骨上人第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UVS6bkRjyoKkvDx4wpDc5ytDnRb" alt="玄骨上人剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">15</span>
+              <h2 class="info-name"><span>玄骨上人</span></h2>
+              <span class="info-en">XUAN GU</span>
+            </div>
+            <p class="info-title"><span>玄阴岛主 · 乱星海魔道巨擘</span></p>
+            <ul class="chips"><li><span>枭雄</span></li><li><span>睚眦</span></li><li><span>落魄</span></li></ul>
+          <p class="para">乱星海元婴魔修，创玄阴岛，修《玄阴诀》。一生最错的事，是收了极阴、极炫两个徒弟——被二人暗算，封印在古修士遗迹里。</p>
+          <p class="para">为了报仇，他舍弃轮回堕入鬼道，改修《玄魂炼妖大法》。韩立一行探遗迹时中了他的套，他借机夺走曲魂肉身脱困。</p>
+          <p class="para">虚天殿里他与韩立联手对付极阴，转头又翻脸。一代魔祖，生不逢时。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>魔道</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>元婴（后修鬼道）</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>胡良伟</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>古修士遗迹 · 虚天殿</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">极阴祖师</span><span class="rel-type">叛徒弟子</span></li><li><span class="rel-name">韩立</span><span class="rel-type">临时盟友 / 对手</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-jiyin" data-id="jiyin" data-prev="xuangu" data-next="jinguang">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ee2Sb5gJmonVjtxC8fSc6tjSnea" alt="极阴祖师主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看极阴祖师第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ee2Sb5gJmonVjtxC8fSc6tjSnea" alt="极阴祖师剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看极阴祖师第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WUZjbGTq7oVcoWxYfDocjKKGnTb" alt="极阴祖师剧照2"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 2 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">16</span>
+              <h2 class="info-name"><span>极阴祖师</span></h2>
+              <span class="info-en">JI YIN</span>
+            </div>
+            <p class="info-title"><span>极阴岛岛主 · 乱星海魔修</span></p>
+            <ul class="chips"><li><span>阴狠</span></li><li><span>贪婪</span></li><li><span>威压</span></li></ul>
+          <p class="para">玄骨上人的徒弟，暗算其师、夺其基业，在海底闭关百年炼成天都尸火，成了乱星海最不好惹的老祖之一。</p>
+          <p class="para">虚天殿一行，他强收韩立为徒、逼其驱使血玉蜘蛛拉鼎；鼎没到手，反倒结下死仇。多年后韩立潜入碧灵岛将他制服，元婴被蛮胡子吞噬。</p>
+          <p class="para">「元婴之下皆为蝼蚁」——这句话他在乱星海说了很多年。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>魔道</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>元婴</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>—</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>虚天殿</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">玄骨上人</span><span class="rel-type">师父 / 仇人</span></li><li><span class="rel-name">韩立</span><span class="rel-type">名义师尊 / 死敌</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-jinguang" data-id="jinguang" data-prev="jiyin" data-next="wangchan">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OUmkbnjDCox37hxnM6XchEnOnhc" alt="金光上人主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看金光上人第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OUmkbnjDCox37hxnM6XchEnOnhc" alt="金光上人剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看金光上人第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CK5ebaRKjohCSNxxa4Ec6uKCn1c" alt="金光上人剧照2"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 2 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">17</span>
+              <h2 class="info-name"><span>金光上人</span></h2>
+              <span class="info-en">JIN GUANG</span>
+            </div>
+            <p class="info-title"><span>秦岭秦家子弟 · 炼气修士</span></p>
+            <ul class="chips"><li><span>张扬</span></li><li><span>惜命</span></li><li><span>暴发户</span></li></ul>
+          <p class="para">出身没落的修仙家族秦家，一身锦袍金饰，活脱脱一副暴发户做派。修为不过炼气期，排场却比谁都大。</p>
+          <p class="para">野狼帮攻打七玄门，他持符宝与飞剑助阵，在凡人面前摆足了神仙架子。</p>
+          <p class="para">遇上刚学会火弹术的韩立，一身宝物连同那枚升仙令，全成了韩立的启动资金。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>七玄门</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>炼气期</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>—</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>七玄门 · 野狼帮之战</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">送宝人 / 被杀者</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="panel-wangchan" data-id="wangchan" data-prev="jinguang" data-next="hanli">
+        <div class="panel-inner">
+          <div class="gallery">
+            <div class="main-shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G29Nbqqp3oLp8Fx3t9dcqJEqnjc" alt="王蝉主视觉"></div>
+            <div class="thumbs">
+            <button class="thumb active" type="button" aria-label="查看王蝉第1张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G29Nbqqp3oLp8Fx3t9dcqJEqnjc" alt="王蝉剧照1"></button>
+            <button class="thumb" type="button" aria-label="查看王蝉第2张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KshRbLq2uotflixxGnCc1p5vnqe" alt="王蝉剧照2"></button>
+            <button class="thumb" type="button" aria-label="查看王蝉第3张图"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Gi2gb8ZZSoIfCNx19hQcDjNbnbf" alt="王蝉剧照3"></button>
+            </div>
+            <p class="shot-note"><span>动画剧照 / 立绘 · 共 3 张</span></p>
+          </div>
+          <div class="info">
+            <div class="info-head">
+              <span class="info-no">18</span>
+              <h2 class="info-name"><span>王蝉</span></h2>
+              <span class="info-en">WANG CHAN</span>
+            </div>
+            <p class="info-title"><span>鬼灵门少主 · 魔道</span></p>
+            <ul class="chips"><li><span>阴狠</span></li><li><span>傲慢</span></li><li><span>天之骄子</span></li></ul>
+          <p class="para">鬼灵门少主，天生暗灵根，修《血云诀》《血灵大法》，法体神三修，是魔道年轻一辈里最扎眼的人物。</p>
+          <p class="para">燕家堡夺宝大会上，他与燕家老祖合谋布下血阵，血祭七派弟子，也从此和韩立结下死仇。</p>
+          <p class="para">他娶了燕如嫣，拿了一手好牌，最后却打得稀烂。</p>
+            <dl class="facts">
+              <div><dt><span>阵营</span></dt><dd><span>魔道</span></dd></div>
+              <div><dt><span>境界</span></dt><dd><span>结丹后期</span></dd></div>
+              <div><dt><span>配音</span></dt><dd><span>—</span></dd></div>
+              <div><dt><span>初登场</span></dt><dd><span>燕家堡夺宝大会</span></dd></div>
+            </dl>
+            <div class="rel">
+              <h4><span>人物关系</span></h4>
+              <ul><li><span class="rel-name">韩立</span><span class="rel-type">宿敌</span></li><li><span class="rel-name">燕如嫣</span><span class="rel-type">道侣</span></li></ul>
+            </div>
+            <div class="panel-nav">
+              <button type="button" class="ghost" data-go="prev"><span>← 上一位</span></button>
+              <button type="button" class="ghost" data-go="next"><span>下一位 →</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+</div>
+
+<!-- ============ 页脚 ============ -->
+<footer class="site-foot">
+  <p class="foot-mark">凡人修仙 · 逆天而行</p>
+  <p>本站为非官方粉丝向角色整理，人物设定与生平依据动画《凡人修仙传》公开剧情。</p>
+  <p>角色形象、剧照版权归原作及动画出品方所有，仅供欣赏与交流。</p>
+</footer>
+
+<script>
+(function(){
+  var ORDER = ["hanli", "nangongwan", "mojuren", "zhangtie", "lifeiyu", "chenqiaoqian", "dongxuaner", "mocaihuan", "ziling", "yuanyao", "yinyue", "hanyunzhi", "lihuayuan", "hongfu", "xuangu", "jiyin", "jinguang", "wangchan"];
+  var NAMES = {"hanli": "韩立", "nangongwan": "南宫婉", "mojuren": "墨居仁", "zhangtie": "张铁", "lifeiyu": "厉飞雨", "chenqiaoqian": "陈巧倩", "dongxuaner": "董萱儿", "mocaihuan": "墨彩环", "ziling": "紫灵", "yuanyao": "元瑶", "yinyue": "银月", "hanyunzhi": "菡云芝", "lihuayuan": "李化元", "hongfu": "红拂", "xuangu": "玄骨上人", "jiyin": "极阴祖师", "jinguang": "金光上人", "wangchan": "王蝉"};
+  var SEARCH = {"hanli": "韩立 二愣子 / 韩跑跑 / 韩老魔 / 韩天尊 主角 · 黄枫谷修士 → 落云宗长老 谨慎 隐忍 果决 长情", "nangongwan": "南宫婉 婉儿 掩月宗结丹长老 · 天南第一美人 清冷 骄傲 执着 深情", "mojuren": "墨居仁 墨大夫 / 墨老 惊蛟会创始人 · 七玄门神医 老谋深算 狠辣 执念 悲剧", "zhangtie": "张铁 曲魂 七玄门弟子 · 韩立师弟 憨直 忠厚 遗憾", "lifeiyu": "厉飞雨 厉虎 七玄门七绝堂弟子 好胜 义气 拼命", "chenqiaoqian": "陈巧倩 陈师姐 黄枫谷修士 · 陈家中人 清冷 隐忍 意难平", "dongxuaner": "董萱儿 萱儿 黄枫谷女修 → 合欢宗 娇蛮 媚体 任性", "mocaihuan": "墨彩环 彩环 墨居仁之女 · 凡人 温柔 清醒 意难平", "ziling": "紫灵 紫灵仙子 乱星海女修 · 妙音门 神秘 聪慧 独立", "yuanyao": "元瑶 — 乱星海女修 明艳 爽利 重情", "yinyue": "银月 玲珑 / 狼首玉如意器灵 银月狼族圣女 · 青竹蜂云剑器灵 灵动 忠诚 千年孤寂", "hanyunzhi": "菡云芝 — 灵兽山 → 御灵宗弟子 清纯 灵秀 旧识", "lihuayuan": "李化元 李师叔 黄枫谷结丹修士 · 韩立记名师父 护短 豁达 悲壮", "hongfu": "红拂 红拂师伯 黄枫谷第一结丹女修 飒爽 果决 雷法", "xuangu": "玄骨上人 萧诧 玄阴岛主 · 乱星海魔道巨擘 枭雄 睚眦 落魄", "jiyin": "极阴祖师 极阴老祖 极阴岛岛主 · 乱星海魔修 阴狠 贪婪 威压", "jinguang": "金光上人 — 秦岭秦家子弟 · 炼气修士 张扬 惜命 暴发户", "wangchan": "王蝉 鬼灵门少主 鬼灵门少主 · 魔道 阴狠 傲慢 天之骄子"};
+
+  var reader = document.getElementById('reader');
+  var readerIndex = document.getElementById('readerIndex');
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var empty = document.getElementById('empty');
+  var countEl = document.getElementById('count');
+  var searchInput = document.getElementById('searchInput');
+  var activeCamp = '全部';
+  var currentId = null;
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  function openChar(id){
+    var panel = document.getElementById('panel-' + id);
+    if(!panel) return;
+    panels.forEach(function(p){ p.classList.remove('active'); });
+    panel.classList.add('active');
+    currentId = id;
+    reader.classList.add('open');
+    reader.setAttribute('aria-hidden','false');
+    reader.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    var idx = ORDER.indexOf(id);
+    readerIndex.textContent = pad(idx + 1) + ' / ' + pad(ORDER.length);
+    if(history.replaceState){ history.replaceState(null, '', '#/char/' + id); }
+  }
+
+  function closeChar(){
+    reader.classList.remove('open');
+    reader.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    currentId = null;
+    if(history.replaceState){ history.replaceState(null, '', location.pathname + location.search); }
+  }
+
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){ openChar(card.dataset.id); });
+    card.setAttribute('tabindex','0');
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openChar(card.dataset.id); }
+    });
+  });
+
+  document.getElementById('closeReader').addEventListener('click', closeChar);
+  reader.addEventListener('click', function(e){
+    if(e.target === reader){ closeChar(); }
+  });
+
+  panels.forEach(function(panel){
+    panel.querySelectorAll('.thumb').forEach(function(t){
+      t.addEventListener('click', function(){
+        var pic = t.querySelector('img');
+        var main = panel.querySelector('.main-shot img');
+        if(!pic || !main) return;
+        main.style.opacity = '0';
+        setTimeout(function(){
+          main.src = pic.getAttribute('src');
+          main.alt = pic.getAttribute('alt') || main.alt;
+          main.style.opacity = '1';
+        }, 150);
+        panel.querySelectorAll('.thumb').forEach(function(x){ x.classList.remove('active'); });
+        t.classList.add('active');
+      });
+    });
+    panel.querySelectorAll('[data-go]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var target = btn.dataset.go === 'next' ? panel.dataset.next : panel.dataset.prev;
+        openChar(target);
+      });
+    });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(!reader.classList.contains('open')) return;
+    if(e.key === 'Escape'){ closeChar(); }
+    if(e.key === 'ArrowRight' && currentId){ openChar(document.getElementById('panel-' + currentId).dataset.next); }
+    if(e.key === 'ArrowLeft' && currentId){ openChar(document.getElementById('panel-' + currentId).dataset.prev); }
+  });
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var id = card.dataset.id;
+      var okCamp = (activeCamp === '全部') || (card.dataset.cat === activeCamp);
+      var okText = !q || (SEARCH[id] || '').toLowerCase().indexOf(q) > -1;
+      var ok = okCamp && okText;
+      card.classList.toggle('is-hidden', !ok);
+      if(ok) shown++;
+    });
+    countEl.textContent = pad(shown) + ' / ' + pad(cards.length);
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  document.querySelectorAll('.filter').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.filter').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeCamp = btn.dataset.camp;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  if(location.hash.indexOf('#/char/') === 0){
+    var initId = location.hash.replace('#/char/','');
+    openChar(initId);
+  }
+  applyFilter();
+})();
+</script>
+</body>
+</html>

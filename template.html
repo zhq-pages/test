@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凡人修仙传 · 角色图鉴</title>
+<meta name="description" content="《凡人修仙传》动画角色图鉴：韩立、南宫婉、墨大夫、紫灵、银月、玄骨上人等 18 位登场人物，点击卡片查看立绘与生平。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --ink:#070a0c; --ink-2:#0b1014; --ink-3:#101820;
+    --gold:#c8a464; --jade:#5ab3a0; --red:#a8453c;
+    --text:#e2e8ea; --dim:#8b989e;
+    --line:rgba(200,164,100,.18);
+    --serif:'Noto Serif SC','Songti SC','STSong',serif;
+    --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);
+    font-weight:300;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 520px at 12% -6%, rgba(90,179,160,.10), transparent 62%),
+      radial-gradient(760px 480px at 92% 4%, rgba(200,164,100,.09), transparent 60%),
+      radial-gradient(1000px 700px at 50% 120%, rgba(168,69,60,.06), transparent 65%);
+    background-attachment:fixed;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
+    mix-blend-mode:overlay;
+  }
+  ::selection{background:rgba(200,164,100,.3);color:#fff}
+  a{color:inherit}
+
+  /* ============ 顶部栏 ============ */
+  .topbar{
+    position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:18px;
+    padding:13px 34px;background:rgba(7,10,12,.84);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-seal{
+    width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;
+    border:1px solid rgba(168,69,60,.85);color:#c9564a;
+    font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:0;
+    background:rgba(168,69,60,.08);
+  }
+  .brand-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .brand-text h1{margin:0;font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.32em;white-space:nowrap}
+  .brand-text p{margin:0;font-size:10px;letter-spacing:.22em;color:var(--dim);white-space:nowrap}
+  .search{
+    margin-left:auto;display:flex;align-items:center;gap:9px;
+    border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);
+    padding:8px 13px;transition:border-color .25s;
+  }
+  .search:focus-within{border-color:rgba(200,164,100,.55)}
+  .search svg{width:14px;height:14px;flex:0 0 14px;stroke:var(--dim);fill:none;stroke-width:1.6}
+  .search input{
+    width:190px;border:0;outline:none;background:none;color:var(--text);
+    font-family:var(--sans);font-size:12.5px;letter-spacing:.05em;
+  }
+  .search input::placeholder{color:#5d686d;letter-spacing:.1em}
+  .count{font-size:11px;letter-spacing:.18em;color:var(--dim);font-family:'Courier New',monospace;white-space:nowrap}
+
+  /* ============ Hero ============ */
+  .hero{position:relative;overflow:hidden;padding:104px 34px 76px;border-bottom:1px solid var(--line);z-index:1}
+  .hero-mountains{
+    position:absolute;left:0;right:0;bottom:-2px;width:100%;height:74%;
+    opacity:.5;pointer-events:none;
+  }
+  .hero-inner{position:relative;max-width:1180px;margin:0 auto;z-index:2}
+  .hero-eyebrow{
+    display:block;font-size:11px;letter-spacing:.52em;color:var(--gold);
+    margin-bottom:26px;text-transform:uppercase;
+  }
+  .hero-title{margin:0;font-family:var(--serif);line-height:1.02;font-weight:900}
+  .hero-title .line-1{
+    display:block;font-size:clamp(46px,8.2vw,104px);letter-spacing:.1em;
+    background:linear-gradient(180deg,#f2f7f7 12%,#c9d5d6 58%,#879798 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-title .line-2{
+    display:block;margin-top:16px;font-size:clamp(15px,2vw,22px);
+    letter-spacing:.72em;color:var(--gold);font-weight:600;
+  }
+  .hero-sub{
+    max-width:566px;margin:34px 0 0;font-size:13.5px;line-height:2.15;
+    color:#a9b5b9;letter-spacing:.04em;
+  }
+  .hero-stats{display:flex;flex-wrap:wrap;gap:52px;margin:44px 0 0}
+  .hero-stats div{display:flex;flex-direction:column;gap:6px}
+  .hero-stats strong{font-family:var(--serif);font-size:27px;font-weight:700;color:var(--gold);letter-spacing:.04em;line-height:1}
+  .hero-stats em{font-style:normal;font-size:10.5px;letter-spacing:.24em;color:var(--dim)}
+  .hero-seal{
+    position:absolute;right:0;top:50%;transform:translateY(-50%);
+    width:92px;height:184px;border:1px solid rgba(168,69,60,.55);
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(201,86,74,.82);font-family:var(--serif);font-size:19px;
+    letter-spacing:.36em;writing-mode:vertical-rl;opacity:.8;
+    background:linear-gradient(180deg,rgba(168,69,60,.10),rgba(168,69,60,.02));
+  }
+
+  /* ============ 筛选 ============ */
+  .filters{
+    position:relative;z-index:5;max-width:1180px;margin:0 auto;
+    padding:34px 34px 4px;display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+  }
+  .filter{
+    padding:8px 17px;border:1px solid rgba(255,255,255,.11);background:transparent;
+    color:var(--dim);font-family:var(--sans);font-size:12px;letter-spacing:.16em;
+    cursor:pointer;transition:color .25s,border-color .25s,background .25s;border-radius:0;
+  }
+  .filter:hover{color:var(--gold);border-color:rgba(200,164,100,.5)}
+  .filter.active{background:var(--gold);border-color:var(--gold);color:#090d0f;font-weight:500}
+  .filter-note{margin-left:auto;font-size:10.5px;letter-spacing:.16em;color:#5d686d}
+
+  /* ============ 卡片网格 ============ */
+  .grid{
+    max-width:1180px;margin:0 auto;padding:22px 34px 96px;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:24px;
+  }
+  .card{
+    position:relative;cursor:pointer;background:var(--ink-2);
+    border:1px solid rgba(255,255,255,.07);
+    transition:transform .4s cubic-bezier(.2,.75,.2,1),border-color .4s,box-shadow .4s;
+  }
+  .card:hover{transform:translateY(-7px);border-color:rgba(200,164,100,.5);box-shadow:0 30px 60px -34px #000}
+  .card:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+  .card-media{position:relative;aspect-ratio:3/4;overflow:hidden;background:#080d11}
+  .card-media img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    filter:saturate(.9) brightness(.96);
+    transition:transform .9s cubic-bezier(.2,.75,.2,1),filter .5s;
+  }
+  .card:hover .card-media img{transform:scale(1.07);filter:saturate(1.06) brightness(1.04)}
+  .card-media::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(7,10,12,.97) 0%,rgba(7,10,12,.42) 40%,rgba(7,10,12,0) 68%);
+  }
+  .card-no{
+    position:absolute;top:12px;left:14px;z-index:2;
+    font-family:'Courier New',monospace;font-size:11px;letter-spacing:.2em;
+    color:rgba(226,232,234,.7);text-shadow:0 1px 6px rgba(0,0,0,.8);
+  }
+  .card-camp{
+    position:absolute;top:10px;right:11px;z-index:2;
+    font-size:10px;letter-spacing:.18em;padding:3px 8px;
+    color:var(--gold);border:1px solid rgba(200,164,100,.38);
+    background:rgba(7,10,12,.5);backdrop-filter:blur(3px);
+  }
+  .card-hint{
+    position:absolute;right:14px;bottom:12px;z-index:3;
+    font-size:10px;letter-spacing:.22em;color:var(--gold);
+    opacity:0;transform:translateY(7px);transition:opacity .35s,transform .35s;
+  }
+  .card:hover .card-hint{opacity:1;transform:translateY(0)}
+  .card-body{padding:15px 16px 19px;border-top:1px solid rgba(200,164,100,.14)}
+  .card-name{margin:0 0 7px;font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.14em;line-height:1.2}
+  .card-title{margin:0 0 7px;font-size:11.5px;letter-spacing:.05em;color:var(--gold);line-height:1.6}
+  .card-alias{margin:0;font-size:10.5px;letter-spacing:.03em;color:#78858a;line-height:1.6;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card.is-hidden{display:none}
+  .empty{
+    display:none;grid-column:1/-1;padding:80px 0;text-align:center;
+    font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:#5d686d;
+  }
+  .empty.show{display:block}
+
+  /* ============ 详情阅读层 ============ */
+  .reader{
+    position:fixed;inset:0;z-index:120;overflow-y:auto;overscroll-behavior:contain;
+    background:rgba(5,8,10,.975);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    opacity:0;visibility:hidden;transition:opacity .38s ease,visibility .38s ease;
+  }
+  .reader.open{opacity:1;visibility:visible}
+  .reader-bar{
+    position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding:15px 34px;
+    background:linear-gradient(rgba(5,8,10,.96),rgba(5,8,10,.55) 78%,transparent);
+  }
+  .reader-back{
+    border:1px solid rgba(200,164,100,.42);background:transparent;color:var(--gold);
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;padding:9px 17px;
+    cursor:pointer;transition:background .25s,color .25s;
+  }
+  .reader-back:hover{background:var(--gold);color:#090d0f}
+  .reader-index{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.26em;color:var(--dim)}
+
+  .panel{display:none;max-width:1180px;margin:0 auto;padding:18px 34px 96px}
+  .panel.active{display:block;animation:panelIn .5s ease both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .panel-inner{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:54px;align-items:start}
+
+  .gallery{position:sticky;top:80px}
+  .main-shot{
+    position:relative;aspect-ratio:4/5;overflow:hidden;
+    border:1px solid rgba(200,164,100,.18);background:#080d11;
+  }
+  .main-shot::after{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 90px 20px rgba(0,0,0,.45);
+  }
+  .main-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s ease}
+  .thumbs{display:flex;gap:11px;margin-top:12px;flex-wrap:wrap}
+  .thumb{
+    width:80px;height:80px;padding:0;border:1px solid rgba(255,255,255,.13);
+    background:none;cursor:pointer;overflow:hidden;opacity:.5;
+    transition:opacity .25s,border-color .25s,transform .25s;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb:hover{opacity:.85;transform:translateY(-2px)}
+  .thumb.active{opacity:1;border-color:var(--gold)}
+  .shot-note{margin:11px 0 0;font-size:10.5px;letter-spacing:.16em;color:#637076}
+
+  .info-head{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    padding-bottom:16px;border-bottom:1px solid var(--line);
+  }
+  .info-no{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.2em;color:var(--gold)}
+  .info-name{margin:0;font-family:var(--serif);font-size:clamp(36px,5vw,58px);font-weight:900;letter-spacing:.1em;line-height:1.1}
+  .info-en{font-size:10.5px;letter-spacing:.3em;color:#637076}
+  .info-title{margin:16px 0 18px;font-size:12.5px;letter-spacing:.1em;color:var(--gold);line-height:1.7}
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 26px}
+  .chips li{
+    border:1px solid rgba(90,179,160,.3);color:#8fd3c5;
+    font-size:10.5px;letter-spacing:.16em;padding:4px 10px;background:rgba(90,179,160,.045);
+  }
+  .para{margin:0 0 17px;font-size:14px;line-height:2.1;color:#c2ccd0;letter-spacing:.02em;text-align:justify}
+  .facts{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:28px 0 26px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07);
+  }
+  .facts>div{background:var(--ink-2);padding:12px 15px;display:flex;align-items:baseline;gap:12px}
+  .facts dt{flex:0 0 auto;margin:0;font-size:10.5px;letter-spacing:.16em;color:#6d7a7f}
+  .facts dd{margin:0;font-size:12.5px;line-height:1.5;color:var(--text)}
+  .rel h4{margin:0 0 12px;font-size:11px;font-weight:500;letter-spacing:.26em;color:var(--gold)}
+  .rel ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:9px}
+  .rel li{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.09);padding:8px 12px;background:rgba(255,255,255,.015)}
+  .rel-name{font-size:12.5px;letter-spacing:.08em;color:var(--text)}
+  .rel-type{font-size:10.5px;letter-spacing:.05em;color:#6d7a7f}
+  .panel-nav{display:flex;gap:11px;margin-top:36px}
+  .ghost{
+    flex:1;padding:12px;border:1px solid rgba(200,164,100,.24);background:transparent;
+    color:#93a0a5;font-family:var(--sans);font-size:11.5px;letter-spacing:.18em;
+    cursor:pointer;transition:color .25s,border-color .25s,background .25s;
+  }
+  .ghost:hover{color:var(--gold);border-color:var(--gold);background:rgba(200,164,100,.06)}
+
+  /* ============ 页脚 ============ */
+  .site-foot{border-top:1px solid var(--line);padding:44px 34px 64px;text-align:center;position:relative;z-index:1}
+  .site-foot .foot-mark{font-family:var(--serif);font-size:13px;letter-spacing:.4em;color:var(--gold);margin:0 0 14px}
+  .site-foot p{margin:3px 0;font-size:10.5px;letter-spacing:.1em;color:#5a666b;line-height:1.9}
+
+  @media (max-width:980px){
+    .hero-seal{display:none}
+    .panel-inner{grid-template-columns:1fr;gap:30px}
+    .gallery{position:static}
+    .main-shot{aspect-ratio:3/4}
+  }
+  @media (max-width:760px){
+    .topbar{padding:11px 17px;flex-wrap:wrap;gap:10px}
+    .brand-text h1{font-size:12.5px;letter-spacing:.24em}
+    .brand-text p{display:none}
+    .search{margin-left:0;width:100%;order:3}
+    .search input{width:100%}
+    .count{font-size:10px;margin-left:auto}
+    .hero{padding:66px 18px 54px}
+    .hero-eyebrow{margin-bottom:20px;letter-spacing:.2em;font-size:10px;line-height:1.8}
+    .hero-title .line-2{letter-spacing:.44em;margin-top:12px}
+    .hero-sub{margin-top:24px;font-size:12.5px;line-height:2}
+    .hero-stats{gap:28px;margin-top:32px}
+    .hero-stats strong{font-size:21px}
+    .filters{padding:24px 18px 0;gap:7px}
+    .filter{padding:7px 12px;font-size:11px;letter-spacing:.1em}
+    .filter-note{display:none}
+    .grid{padding:18px 18px 70px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .card-name{font-size:18px;letter-spacing:.1em}
+    .card-title{font-size:10.5px;line-height:1.55}
+    .card-alias{display:none}
+    .card-body{padding:12px 12px 15px}
+    .reader-bar{padding:12px 18px}
+    .panel{padding:10px 18px 70px}
+    .facts{grid-template-columns:1fr}
+    .para{font-size:13.5px;line-height:2}
+    .thumbs{gap:8px}
+    .thumb{width:64px;height:64px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 顶部栏 ============ -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-seal">凡</span>
+    <div class="brand-text">
+      <h1><span>凡人修仙传 · 角色图鉴</span></h1>
+      <p><span>MORTAL'S JOURNEY · CHARACTER ARCHIVE</span></p>
+    </div>
+  </div>
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+    <input id="searchInput" type="search" placeholder="搜索角色 / 别名 / 身份" autocomplete="off">
+  </label>
+  <span class="count" id="count">18 / 18</span>
+</header>
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <svg class="hero-mountains" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 372 L118 300 L188 332 L286 214 L356 286 L438 236 L520 322 L604 262 L688 338 L780 268 L862 330 L962 246 L1048 318 L1140 258 L1236 330 L1330 282 L1440 350 L1440 420 L0 420 Z" fill="#0d161b" opacity="0.9"/>
+    <path d="M0 400 L96 350 L196 386 L300 322 L402 372 L512 330 L620 388 L740 340 L860 390 L980 334 L1090 382 L1200 344 L1310 388 L1440 356 L1440 420 L0 420 Z" fill="#111b21" opacity="0.95"/>
+    <path d="M0 414 L140 386 L286 412 L430 380 L580 414 L730 384 L880 414 L1030 382 L1180 412 L1330 388 L1440 408 L1440 420 L0 420 Z" fill="#050809"/>
+  </svg>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">A Record of Mortals · 人界 / 乱星海 / 天南</span>
+    <h1 class="hero-title">
+      <span class="line-1">凡人修仙传</span>
+      <span class="line-2">角色图鉴</span>
+    </h1>
+    <p class="hero-sub">一个伪灵根少年，一只小瓶，一柄青竹蜂云剑。有人为了长生不择手段，有人为了一个人燃尽寿元。收录取材自动画已登场人物，点击卡片，看他们的立绘与生平。</p>
+    <div class="hero-stats">
+      <div><strong>18</strong><em>登场角色</em></div>
+      <div><strong>05</strong><em>阵营分野</em></div>
+      <div><strong>48</strong><em>剧照立绘</em></div>
+    </div>
+    <div class="hero-seal">凡人修仙</div>
+  </div>
+</section>
+
+<!-- ============ 筛选 ============ -->
+<div class="filters" id="filters">
+  <button class="filter active" type="button" data-camp="全部"><span>全部</span></button>
+  <button class="filter" type="button" data-camp="天南"><span>天南</span></button>
+  <button class="filter" type="button" data-camp="乱星海"><span>乱星海</span></button>
+  <button class="filter" type="button" data-camp="七玄门"><span>七玄门 / 凡俗</span></button>
+  <button class="filter" type="button" data-camp="魔道"><span>魔道</span></button>
+  <span class="filter-note">点击卡片查看详情</span>
+</div>
+
+<!-- ============ 角色卡片 ============ -->
+<main class="grid" id="grid">
+__CARDS__
+  <p class="empty" id="empty"><span>没有找到匹配的修士</span></p>
+</main>
+
+<!-- ============ 详情阅读层 ============ -->
+<div class="reader" id="reader" aria-hidden="true">
+  <div class="reader-bar">
+    <button class="reader-back" id="closeReader" type="button"><span>← 返回图鉴</span></button>
+    <span class="reader-index" id="readerIndex">01 / 18</span>
+  </div>
+__PANELS__
+</div>
+
+<!-- ============ 页脚 ============ -->
+<footer class="site-foot">
+  <p class="foot-mark">凡人修仙 · 逆天而行</p>
+  <p>本站为非官方粉丝向角色整理，人物设定与生平依据动画《凡人修仙传》公开剧情。</p>
+  <p>角色形象、剧照版权归原作及动画出品方所有，仅供欣赏与交流。</p>
+</footer>
+
+<script>
+(function(){
+  var ORDER = __ORDER__;
+  var NAMES = __NAMES__;
+  var SEARCH = __SEARCH__;
+
+  var reader = document.getElementById('reader');
+  var readerIndex = document.getElementById('readerIndex');
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var empty = document.getElementById('empty');
+  var countEl = document.getElementById('count');
+  var searchInput = document.getElementById('searchInput');
+  var activeCamp = '全部';
+  var currentId = null;
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  function openChar(id){
+    var panel = document.getElementById('panel-' + id);
+    if(!panel) return;
+    panels.forEach(function(p){ p.classList.remove('active'); });
+    panel.classList.add('active');
+    currentId = id;
+    reader.classList.add('open');
+    reader.setAttribute('aria-hidden','false');
+    reader.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    var idx = ORDER.indexOf(id);
+    readerIndex.textContent = pad(idx + 1) + ' / ' + pad(ORDER.length);
+    if(history.replaceState){ history.replaceState(null, '', '#/char/' + id); }
+  }
+
+  function closeChar(){
+    reader.classList.remove('open');
+    reader.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    currentId = null;
+    if(history.replaceState){ history.replaceState(null, '', location.pathname + location.search); }
+  }
+
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){ openChar(card.dataset.id); });
+    card.setAttribute('tabindex','0');
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openChar(card.dataset.id); }
+    });
+  });
+
+  document.getElementById('closeReader').addEventListener('click', closeChar);
+  reader.addEventListener('click', function(e){
+    if(e.target === reader){ closeChar(); }
+  });
+
+  panels.forEach(function(panel){
+    panel.querySelectorAll('.thumb').forEach(function(t){
+      t.addEventListener('click', function(){
+        var pic = t.querySelector('img');
+        var main = panel.querySelector('.main-shot img');
+        if(!pic || !main) return;
+        main.style.opacity = '0';
+        setTimeout(function(){
+          main.src = pic.getAttribute('src');
+          main.alt = pic.getAttribute('alt') || main.alt;
+          main.style.opacity = '1';
+        }, 150);
+        panel.querySelectorAll('.thumb').forEach(function(x){ x.classList.remove('active'); });
+        t.classList.add('active');
+      });
+    });
+    panel.querySelectorAll('[data-go]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var target = btn.dataset.go === 'next' ? panel.dataset.next : panel.dataset.prev;
+        openChar(target);
+      });
+    });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(!reader.classList.contains('open')) return;
+    if(e.key === 'Escape'){ closeChar(); }
+    if(e.key === 'ArrowRight' && currentId){ openChar(document.getElementById('panel-' + currentId).dataset.next); }
+    if(e.key === 'ArrowLeft' && currentId){ openChar(document.getElementById('panel-' + currentId).dataset.prev); }
+  });
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var id = card.dataset.id;
+      var okCamp = (activeCamp === '全部') || (card.dataset.cat === activeCamp);
+      var okText = !q || (SEARCH[id] || '').toLowerCase().indexOf(q) > -1;
+      var ok = okCamp && okText;
+      card.classList.toggle('is-hidden', !ok);
+      if(ok) shown++;
+    });
+    countEl.textContent = pad(shown) + ' / ' + pad(cards.length);
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  document.querySelectorAll('.filter').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.filter').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeCamp = btn.dataset.camp;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  if(location.hash.indexOf('#/char/') === 0){
+    var initId = location.hash.replace('#/char/','');
+    openChar(initId);
+  }
+  applyFilter();
+})();
+</script>
+</body>
+</html>
